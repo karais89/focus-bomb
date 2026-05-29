@@ -64,6 +64,39 @@ chmod g-w /opt/homebrew/share
 
 Flutter와 Android SDK는 Android 앱 개발을 시작할 수 있는 상태다. 기본 터미널에서 `adb`를 바로 쓰려면 새 터미널을 열거나 `source ~/.zshrc`를 실행하면 된다.
 
+### Flutter 프로젝트 생성
+
+현재 폴더를 Git repo root이자 Flutter project root로 사용하기로 했다. 먼저 기존 문서 상태를 첫 커밋으로 남긴 뒤, Flutter Android 프로젝트를 생성했다.
+
+### 결정
+
+- Flutter 프로젝트명은 `focusbomb`으로 둔다.
+- Android package/application id는 `io.github.karais89.focusbomb`로 둔다.
+- Android 앱 표시 이름은 `Focus Bomb`으로 둔다.
+- 첫 화면은 기능 없이 `Focus Bomb` 제목만 표시한다.
+
+### 진행
+
+- `git init`으로 현재 폴더를 Git repo로 초기화했다.
+- 기존 `AGENTS.md`, `README.md`, `docs/dev-log.md`, `docs/product_brief.md`를 `Add initial project notes` 커밋으로 먼저 저장했다.
+- `flutter create --platforms=android --org io.github.karais89 --project-name focusbomb .`로 Android 전용 Flutter 프로젝트를 생성했다.
+- `lib/main.dart`에서 Flutter counter template을 제거하고 제목 화면만 남겼다.
+- `test/widget_test.dart`를 `Focus Bomb` 제목 표시 검증으로 변경했다.
+- `android/app/src/main/AndroidManifest.xml`의 앱 표시 이름을 `Focus Bomb`으로 변경했다.
+- `README.md`에 현재 상태, 실행 방법, 검증 명령을 추가했다.
+
+### 검증 결과
+
+- `dart format lib test`: 성공
+- `flutter analyze`: 성공, `No issues found!`
+- `flutter test`: 성공, `All tests passed!`
+- `flutter build apk`: 성공, `build/app/outputs/flutter-apk/app-release.apk` 생성
+- 첫 APK 빌드 과정에서 Android SDK에 NDK `28.2.13676358`와 CMake `3.22.1`이 추가 설치됐다.
+
+### 현재 상태
+
+Flutter Android 프로젝트가 루트에 생성되어 있고, 앱은 실행 시 `Focus Bomb` 제목만 표시한다. Android application id는 `io.github.karais89.focusbomb`로 설정되어 있다.
+
 ### 다음 작업
 
-Flutter 프로젝트 생성.
+MVP 첫 기능으로 25분 집중 타이머와 테스트용 1분 타이머 중 하나를 작게 구현한다.

@@ -4,7 +4,7 @@ Focus Bomb은 25분 집중 세션이 끝나면 짧은 폭탄 해체 미션으로
 
 ## 현재 상태
 
-초기 MVP 개발 중입니다.
+Flutter Android 프로젝트를 생성했고, 첫 화면은 `Focus Bomb` 제목만 표시하는 상태입니다.
 
 ## 핵심 아이디어
 
@@ -13,3 +13,36 @@ Focus Bomb은 25분 집중 세션이 끝나면 짧은 폭탄 해체 미션으로
 ## 범위
 
 자세한 MVP 범위와 제외 항목은 [제품 브리프](docs/product_brief.md)를 기준으로 합니다.
+
+## 실행 방법
+
+처음 받았거나 의존성이 바뀐 뒤에는 패키지를 준비합니다.
+
+```bash
+flutter pub get
+```
+
+연결된 Android 기기나 에뮬레이터를 확인합니다.
+
+```bash
+flutter devices
+```
+
+앱을 실행합니다.
+
+```bash
+flutter run
+```
+
+기기가 여러 개이면 대상 기기를 지정합니다.
+
+```bash
+flutter run -d <device-id>
+```
+
+## 검증
+
+```bash
+flutter test
+flutter build apk
+```
