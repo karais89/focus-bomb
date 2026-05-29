@@ -14,6 +14,8 @@
 - [문서] `docs/art/README.md`에 아트 시안 목록, 추천 방향, 빠른 판정을 정리했다.
 - [문서] MVP 기준을 `docs/prd.md`로 분리하고, Slice 실행 관리는 `docs/mvp-tasks.md`로 추적하기로 정했다.
 - [문서] PRD 리뷰 후 `provider` 도입 시점, 해체 미션 진입 버튼, 서명된 AAB 기준을 명확히 했다.
+- [앱] Slice 1로 25분 집중 시작, 1분 테스트 시작, 중단, 집중 완료 화면을 구현했다.
+- [검증] Slice 1 위젯 테스트, 정적 분석, debug APK 빌드를 통과했다.
 
 ### 결정
 
@@ -43,7 +45,13 @@
 - [문서] `docs/art` 안에서 민감정보와 로컬 절대 경로 패턴 문제를 발견하지 않았다.
 - [문서] Slice 0 문서 작업은 `flutter analyze`, `flutter test`, 민감정보/로컬 경로 확인을 통과했다.
 - [검증] Android 에뮬레이터가 연결되어 있지 않아 Slice 0에서는 `flutter run` 화면 확인을 생략했다.
+- [앱] `dart format lib test`: 성공
+- [앱] `flutter analyze`: 성공, `No issues found!`
+- [앱] `flutter test`: 성공, `All tests passed!`
+- [앱] `flutter build apk --debug`: 성공, debug APK 생성
+- [앱] `flutter run -d emulator-5554 --no-resident`: 성공
+- [검증] ADB 스크린샷으로 Slice 1 시작 화면과 집중 중 화면 출력을 확인했다.
 
 ### 할 일
 
-- [앱] Slice 1로 25분 집중 타이머와 1분 테스트 타이머를 구현한다.
+- [앱] Slice 2로 집중 완료 후 해체 미션 진입과 3단계 패널 흐름을 구현한다.
