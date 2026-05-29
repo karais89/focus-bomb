@@ -16,6 +16,8 @@
 - [문서] PRD 리뷰 후 `provider` 도입 시점, 해체 미션 진입 버튼, 서명된 AAB 기준을 명확히 했다.
 - [앱] Slice 1로 25분 집중 시작, 1분 테스트 시작, 중단, 집중 완료 화면을 구현했다.
 - [검증] Slice 1 위젯 테스트, 정적 분석, debug APK 빌드를 통과했다.
+- [앱] Slice 2로 집중 완료 후 해체 미션 진입, 3단계 패널 탭, 오답 초기화, 해체 성공 화면을 구현했다.
+- [검증] Slice 2 위젯 테스트, 정적 분석, Android 에뮬레이터 실행을 통과했다.
 
 ### 결정
 
@@ -51,7 +53,10 @@
 - [앱] `flutter build apk --debug`: 성공, debug APK 생성
 - [앱] `flutter run -d emulator-5554 --no-resident`: 성공
 - [검증] ADB 스크린샷으로 Slice 1 시작 화면과 집중 중 화면 출력을 확인했다.
+- [앱] `flutter analyze`: 성공, `No issues found!`
+- [앱] `flutter test`: 성공, `All tests passed!`
+- [앱] `flutter run -d emulator-5554 --no-resident`: 성공, debug APK 설치 및 실행 확인
 
 ### 할 일
 
-- [앱] Slice 2로 집중 완료 후 해체 미션 진입과 3단계 패널 흐름을 구현한다.
+- [앱] Slice 3으로 해체 성공 후 오늘 카운트 증가와 5분 휴식 흐름을 구현한다.

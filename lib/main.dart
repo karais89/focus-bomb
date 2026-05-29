@@ -7,7 +7,7 @@ void main() {
   runApp(const FocusBombApp());
 }
 
-enum FocusBombPhase { ready, focusing, focusComplete }
+enum FocusBombPhase { ready, focusing, focusComplete, defusing, defuseSuccess }
 
 class FocusTimerModel extends ChangeNotifier {
   FocusTimerModel({
@@ -19,14 +19,18 @@ class FocusTimerModel extends ChangeNotifier {
   final Duration focusDuration;
   final Duration testDuration;
   final DateTime Function() _now;
+  static const int _defusePanelCount = 3;
 
   FocusBombPhase _phase = FocusBombPhase.ready;
   Duration _remaining = Duration.zero;
+  int _defuseStep = 0;
   DateTime? _endsAt;
   Timer? _timer;
 
   FocusBombPhase get phase => _phase;
   String get remainingLabel => _formatDuration(_remaining);
+  int get defuseStep => _defuseStep + 1;
+  String get defuseProgressLabel => '$defuseStep / $_defusePanelCount 단계';
 
   void startFocus() {
     _start(focusDuration);
@@ -41,7 +45,37 @@ class FocusTimerModel extends ChangeNotifier {
     _timer = null;
     _endsAt = null;
     _remaining = Duration.zero;
+    _defuseStep = 0;
     _phase = FocusBombPhase.ready;
+    notifyListeners();
+  }
+
+  void startDefuse() {
+    _defuseStep = 0;
+    _phase = FocusBombPhase.defusing;
+    notifyListeners();
+  }
+
+  void tapDefusePanel(int panelNumber) {
+    if (_phase != FocusBombPhase.defusing) {
+      return;
+    }
+
+    final expectedPanel = _defuseStep + 1;
+    if (panelNumber != expectedPanel) {
+      _defuseStep = 0;
+      notifyListeners();
+      return;
+    }
+
+    if (_defuseStep == _defusePanelCount - 1) {
+      _defuseStep = 0;
+      _phase = FocusBombPhase.defuseSuccess;
+      notifyListeners();
+      return;
+    }
+
+    _defuseStep += 1;
     notifyListeners();
   }
 
@@ -49,6 +83,7 @@ class FocusTimerModel extends ChangeNotifier {
     _timer?.cancel();
     _phase = FocusBombPhase.focusing;
     _remaining = duration;
+    _defuseStep = 0;
     _endsAt = _now().add(duration);
     _timer = Timer.periodic(
       const Duration(milliseconds: 200),
@@ -157,6 +192,8 @@ class FocusBombHome extends StatelessWidget {
                     FocusBombPhase.ready => const _StartView(),
                     FocusBombPhase.focusing => const _FocusView(),
                     FocusBombPhase.focusComplete => const _CompleteView(),
+                    FocusBombPhase.defusing => const _DefuseView(),
+                    FocusBombPhase.defuseSuccess => const _DefuseSuccessView(),
                   };
                 },
               ),
@@ -248,8 +285,11 @@ class _CompleteView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final timer = context.read<FocusTimerModel>();
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Icon(
           Icons.check_circle_outline,
@@ -259,6 +299,102 @@ class _CompleteView extends StatelessWidget {
         const SizedBox(height: 16),
         Text(
           '집중 완료',
+          textAlign: TextAlign.center,
+          style: Theme.of(
+            context,
+          ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 32),
+        FilledButton.icon(
+          onPressed: timer.startDefuse,
+          icon: const Icon(Icons.tune),
+          label: const Text('해체 시작'),
+        ),
+      ],
+    );
+  }
+}
+
+class _DefuseView extends StatelessWidget {
+  const _DefuseView();
+
+  @override
+  Widget build(BuildContext context) {
+    final timer = context.watch<FocusTimerModel>();
+
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const Icon(Icons.dashboard_customize_outlined, size: 56),
+        const SizedBox(height: 16),
+        Text(
+          '해체 미션',
+          textAlign: TextAlign.center,
+          style: Theme.of(
+            context,
+          ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          timer.defuseProgressLabel,
+          textAlign: TextAlign.center,
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 32),
+        for (final panelNumber in [1, 2, 3]) ...[
+          _buildPanelButton(context, timer, panelNumber),
+          if (panelNumber != 3) const SizedBox(height: 12),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildPanelButton(
+    BuildContext context,
+    FocusTimerModel timer,
+    int panelNumber,
+  ) {
+    final label = '패널 $panelNumber';
+
+    void onPressed() {
+      timer.tapDefusePanel(panelNumber);
+    }
+
+    if (timer.defuseStep == panelNumber) {
+      return FilledButton.icon(
+        onPressed: onPressed,
+        icon: const Icon(Icons.radio_button_checked),
+        label: Text(label),
+      );
+    }
+
+    return OutlinedButton.icon(
+      onPressed: onPressed,
+      icon: const Icon(Icons.radio_button_unchecked),
+      label: Text(label),
+    );
+  }
+}
+
+class _DefuseSuccessView extends StatelessWidget {
+  const _DefuseSuccessView();
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      children: [
+        Icon(
+          Icons.verified_outlined,
+          size: 64,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+        const SizedBox(height: 16),
+        Text(
+          '해체 성공',
           textAlign: TextAlign.center,
           style: Theme.of(
             context,
