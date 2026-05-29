@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Focus Bomb LLM 협업 제작 기록</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f8faf7;
+        --surface: #ffffff;
+        --surface-strong: #f1f6f3;
+        --ink: #1f2a28;
+        --muted: #61706c;
+        --line: #d9e1de;
+        --green: #2f6f5e;
+        --green-soft: #dcebe4;
+        --coral: #d95f49;
+        --coral-soft: #f8dfd9;
+        --yellow: #d99a2b;
+        --yellow-soft: #faedce;
+        --blue: #3d78a8;
+        --blue-soft: #dcecf7;
+        --shadow: 0 12px 28px rgba(31, 42, 40, 0.08);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+
+      a {
+        color: var(--green);
+        text-decoration-thickness: 2px;
+        text-underline-offset: 3px;
+      }
+
+      .page {
+        width: min(1120px, calc(100% - 32px));
+        margin: 0 auto;
+        padding: 32px 0 48px;
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.2fr) minmax(280px, 0.8fr);
+        gap: 28px;
+        align-items: stretch;
+        padding: 28px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        box-shadow: var(--shadow);
+      }
+
+      .eyebrow {
+        margin: 0 0 12px;
+        color: var(--green);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      h1,
+      h2,
+      h3,
+      p {
+        margin-top: 0;
+      }
+
+      h1 {
+        max-width: 760px;
+        margin-bottom: 18px;
+        font-size: 42px;
+        line-height: 1.16;
+        letter-spacing: 0;
+      }
+
+      h2 {
+        margin-bottom: 14px;
+        font-size: 26px;
+        line-height: 1.25;
+        letter-spacing: 0;
+      }
+
+      h3 {
+        margin-bottom: 8px;
+        font-size: 17px;
+        line-height: 1.35;
+        letter-spacing: 0;
+      }
+
+      .lead {
+        max-width: 760px;
+        margin-bottom: 22px;
+        color: var(--muted);
+        font-size: 18px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+
+      .button {
+        display: inline-flex;
+        align-items: center;
+        min-height: 42px;
+        padding: 9px 14px;
+        border: 1px solid var(--green);
+        border-radius: 6px;
+        background: var(--green);
+        color: #ffffff;
+        font-weight: 700;
+        text-decoration: none;
+      }
+
+      .button.secondary {
+        background: #ffffff;
+        color: var(--green);
+      }
+
+      .hero-visual {
+        min-height: 310px;
+        border-radius: 8px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: var(--surface-strong);
+      }
+
+      .hero-visual img {
+        width: 100%;
+        height: 100%;
+        min-height: 310px;
+        display: block;
+        object-fit: cover;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 12px;
+        margin: 20px 0 34px;
+      }
+
+      .stat {
+        padding: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 24px;
+        line-height: 1.2;
+      }
+
+      .stat span {
+        display: block;
+        margin-top: 5px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .section {
+        margin-top: 34px;
+      }
+
+      .timeline {
+        display: grid;
+        gap: 14px;
+      }
+
+      .event {
+        display: grid;
+        grid-template-columns: 160px minmax(0, 1fr);
+        gap: 18px;
+        padding: 18px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .event-marker {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 700;
+      }
+
+      .dot {
+        width: 14px;
+        height: 14px;
+        flex: 0 0 auto;
+        margin-top: 4px;
+        border: 3px solid var(--green);
+        border-radius: 50%;
+        background: #ffffff;
+      }
+
+      .event:nth-child(2) .dot {
+        border-color: var(--coral);
+      }
+
+      .event:nth-child(3) .dot {
+        border-color: var(--yellow);
+      }
+
+      .event:nth-child(4) .dot {
+        border-color: var(--blue);
+      }
+
+      .event:nth-child(5) .dot,
+      .event:nth-child(6) .dot {
+        border-color: var(--green);
+      }
+
+      .event p {
+        margin-bottom: 0;
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .card {
+        min-height: 170px;
+        padding: 18px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+      }
+
+      .card.green {
+        background: var(--green-soft);
+        border-color: #bdd6cc;
+      }
+
+      .card.coral {
+        background: var(--coral-soft);
+        border-color: #efc3ba;
+      }
+
+      .card.yellow {
+        background: var(--yellow-soft);
+        border-color: #ecd692;
+      }
+
+      .card.blue {
+        background: var(--blue-soft);
+        border-color: #bed8eb;
+      }
+
+      .tag {
+        display: inline-block;
+        margin-bottom: 10px;
+        padding: 4px 8px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.74);
+        color: var(--ink);
+        font-size: 12px;
+        font-weight: 700;
+      }
+
+      .flow {
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 10px;
+      }
+
+      .flow-step {
+        padding: 15px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        min-height: 128px;
+      }
+
+      .flow-step strong {
+        display: block;
+        margin-bottom: 6px;
+      }
+
+      .flow-step span {
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .compare {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .compare ul,
+      .card ul {
+        margin: 0;
+        padding-left: 19px;
+      }
+
+      .compare li,
+      .card li {
+        margin: 8px 0;
+      }
+
+      .template {
+        overflow-x: auto;
+        padding: 18px;
+        background: #202a28;
+        border-radius: 8px;
+        color: #f5fbf7;
+      }
+
+      pre {
+        margin: 0;
+        font-family: "SFMono-Regular", Consolas, monospace;
+        font-size: 14px;
+        white-space: pre-wrap;
+      }
+
+      .footer {
+        margin-top: 34px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      @media (max-width: 860px) {
+        .hero,
+        .event,
+        .compare {
+          grid-template-columns: 1fr;
+        }
+
+        h1 {
+          font-size: 34px;
+        }
+
+        .stats,
+        .grid,
+        .flow {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .page {
+          width: min(100% - 20px, 1120px);
+          padding-top: 16px;
+        }
+
+        .hero {
+          padding: 18px;
+        }
+
+        h1 {
+          font-size: 28px;
+        }
+
+        .lead {
+          font-size: 16px;
+        }
+
+        .stats,
+        .grid,
+        .flow {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <section class="hero" aria-labelledby="title">
+        <div>
+          <p class="eyebrow">Focus Bomb · LLM Collaboration Record</p>
+          <h1 id="title">Codex와 함께 작은 Android 앱을 좁히고 만든 과정</h1>
+          <p class="lead">
+            평범한 타이머 후보에서 출발해, 질문과 정정, 지침 추가, PRD/Slice 실행을 거쳐
+            게임화 포커스 타이머 MVP로 좁혀 간 흐름을 한 화면에 정리했다.
+          </p>
+          <div class="hero-actions">
+            <a class="button" href="build-process.md">본문 기록 보기</a>
+            <a class="button secondary" href="mvp-tasks.md">Slice 작업 문서 보기</a>
+          </div>
+        </div>
+        <figure class="hero-visual" aria-label="Focus Bomb 콘셉트 이미지">
+          <img src="art/generated/01-calm-desk-defuse.png" alt="차분한 책상 위의 Focus Bomb 콘셉트 시안">
+        </figure>
+      </section>
+
+      <section class="stats" aria-label="현재까지의 제작 요약">
+        <div class="stat">
+          <strong>1개</strong>
+          <span>이번 주 작은 앱으로 범위 축소</span>
+        </div>
+        <div class="stat">
+          <strong>6개</strong>
+          <span>PRD 기반 MVP Slice</span>
+        </div>
+        <div class="stat">
+          <strong>5개</strong>
+          <span>생성한 아트 방향</span>
+        </div>
+        <div class="stat">
+          <strong>1개</strong>
+          <span>검증된 집중 타이머 Slice</span>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="timeline-title">
+        <h2 id="timeline-title">전체 흐름</h2>
+        <div class="timeline">
+          <article class="event">
+            <div class="event-marker"><span class="dot"></span><span>01 · 압축</span></div>
+            <div>
+              <h3>작은 앱 1개로 목표를 줄임</h3>
+              <p>상위 관리 대화에서 주차와 마감일을 다시 보고, 여러 앱을 병렬로 벌리는 대신 이번 주 산출물을 Focus Bomb 하나로 좁혔다.</p>
+            </div>
+          </article>
+          <article class="event">
+            <div class="event-marker"><span class="dot"></span><span>02 · 전환</span></div>
+            <div>
+              <h3>Routine Timer에서 Focus Bomb으로 전환</h3>
+              <p>사용자가 재미있는 아이디어를 요구했고, 단순 루틴 앱보다 영상과 차별점이 있는 게임화 타이머로 방향을 바꿨다.</p>
+            </div>
+          </article>
+          <article class="event">
+            <div class="event-marker"><span class="dot"></span><span>03 · 정리</span></div>
+            <div>
+              <h3>순수 Flutter Android 앱으로 고정</h3>
+              <p>Unity를 제외하고 여러 플랫폼을 비교한 뒤, Flame도 빼고 첫 버전은 순수 Flutter로 가는 결정을 남겼다.</p>
+            </div>
+          </article>
+          <article class="event">
+            <div class="event-marker"><span class="dot"></span><span>04 · 의미</span></div>
+            <div>
+              <h3>25분 집중 후 해체 미션으로 재정의</h3>
+              <p>“이게 의미 있는 앱인가?”라는 질문을 통해 폭탄 해체 게임이 아니라 뽀모도로 기반 포커스 타이머로 포지션을 바꿨다.</p>
+            </div>
+          </article>
+          <article class="event">
+            <div class="event-marker"><span class="dot"></span><span>05 · 기준</span></div>
+            <div>
+              <h3>지침, PRD, Slice로 실행을 통제</h3>
+              <p>민감정보 금지, 짧은 dev-log, 자체 리뷰 정책을 추가하고, PRD와 Slice 문서로 구현 범위를 작게 유지했다.</p>
+            </div>
+          </article>
+          <article class="event">
+            <div class="event-marker"><span class="dot"></span><span>06 · 증거</span></div>
+            <div>
+              <h3>Slice 1은 테스트와 화면으로 검증</h3>
+              <p>집중 타이머는 위젯 테스트, 정적 분석, APK 빌드, 에뮬레이터 화면 확인까지 진행해 말이 아닌 증거로 완료를 판단했다.</p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="patterns-title">
+        <h2 id="patterns-title">협업 패턴</h2>
+        <div class="grid">
+          <article class="card green">
+            <span class="tag">질문 방식</span>
+            <h3>먼저 목표와 제외를 쓴다</h3>
+            <p>요청마다 목표, 범위, 제외, 완료 기준, 검증, 보고 방식을 적어 Codex가 임의로 기능을 늘리지 못하게 했다.</p>
+          </article>
+          <article class="card coral">
+            <span class="tag">정정 방식</span>
+            <h3>빗나가면 즉시 멈춘다</h3>
+            <p>Codex가 너무 빨리 구현으로 넘어가거나 문서를 길게 쓰면, 사용자가 실행을 중단하고 논의 단계로 되돌렸다.</p>
+          </article>
+          <article class="card yellow">
+            <span class="tag">기준 축적</span>
+            <h3>문제는 AGENTS에 남긴다</h3>
+            <p>민감정보, dev-log, 문서 자체 리뷰, 코드 자체 리뷰처럼 반복될 문제는 대화에만 두지 않고 repo 지침으로 옮겼다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="flow-title">
+        <h2 id="flow-title">실행 루프</h2>
+        <div class="flow" role="list" aria-label="Codex 실행 루프">
+          <div class="flow-step" role="listitem">
+            <strong>질문</strong>
+            <span>지금 만들 것과 만들지 않을 것을 먼저 확인한다.</span>
+          </div>
+          <div class="flow-step" role="listitem">
+            <strong>기준</strong>
+            <span>product brief, PRD, Slice 문서로 판단 기준을 고정한다.</span>
+          </div>
+          <div class="flow-step" role="listitem">
+            <strong>테스트</strong>
+            <span>가능하면 실패하는 테스트로 완료 조건을 먼저 잡는다.</span>
+          </div>
+          <div class="flow-step" role="listitem">
+            <strong>구현</strong>
+            <span>요청 범위 안에서 가장 작은 변경만 적용한다.</span>
+          </div>
+          <div class="flow-step" role="listitem">
+            <strong>검증</strong>
+            <span>분석, 테스트, 빌드, 화면 확인을 증거로 남긴다.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="quality-title">
+        <h2 id="quality-title">협업 품질 장치</h2>
+        <div class="grid">
+          <article class="card green">
+            <span class="tag">성공 기준</span>
+            <h3>먼저 완료 조건을 정한다</h3>
+            <p>좋은 결과를 기대하기 전에, 어떤 증거가 있으면 완료인지 먼저 정했다. 문서는 자체 리뷰, 코드는 테스트와 빌드, UI는 화면 확인으로 나눴다.</p>
+          </article>
+          <article class="card blue">
+            <span class="tag">작업 분해</span>
+            <h3>MVP를 Slice로 쪼갠다</h3>
+            <p>Focus Bomb 전체를 한 번에 만들지 않고 PRD, 집중 타이머, 해체 미션, 카운트/휴식, 제출 준비로 나눴다.</p>
+          </article>
+          <article class="card yellow">
+            <span class="tag">모드 선언</span>
+            <h3>분석과 구현을 분리한다</h3>
+            <p>“논의만”, “문서만”, “구현 가능”, “커밋까지”를 구분해야 Codex가 너무 빨리 파일을 수정하는 문제를 줄일 수 있다.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="evidence-title">
+        <h2 id="evidence-title">완료 증거 표준</h2>
+        <div class="flow" role="list" aria-label="작업 유형별 완료 증거">
+          <div class="flow-step" role="listitem">
+            <strong>문서</strong>
+            <span>기준 충돌 없음, 민감정보 없음, 자체 리뷰 결과</span>
+          </div>
+          <div class="flow-step" role="listitem">
+            <strong>코드</strong>
+            <span>정적 분석, 테스트, 필요한 빌드 결과</span>
+          </div>
+          <div class="flow-step" role="listitem">
+            <strong>UI</strong>
+            <span>에뮬레이터 실행 또는 화면 캡처</span>
+          </div>
+          <div class="flow-step" role="listitem">
+            <strong>아트</strong>
+            <span>생성 파일, 이미지 크기, 육안 판정</span>
+          </div>
+          <div class="flow-step" role="listitem">
+            <strong>커밋</strong>
+            <span>좁은 staging, diff 확인, 민감정보 검색</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="lessons-title">
+        <h2 id="lessons-title">좋았던 점과 부족했던 점</h2>
+        <div class="compare">
+          <article class="card blue">
+            <span class="tag">효과적이었던 방식</span>
+            <ul>
+              <li>작은 앱 1개로 목표를 줄였다.</li>
+              <li>“의미 있는 앱인가?”를 물어 콘셉트를 재정의했다.</li>
+              <li>시안이 프롬프트인지 이미지인지 바로 정정했다.</li>
+              <li>PRD 작성 전 질문을 하나씩 진행했다.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <span class="tag">다음에 줄일 위험</span>
+            <ul>
+              <li>“작업 방식”처럼 넓은 표현은 먼저 정의한다.</li>
+              <li>상세 기록을 요청할 때는 분량, 독자, 좋은 출력 예시를 같이 적는다.</li>
+              <li>구현 전 논의가 필요하면 “아직 구현하지 말라”고 명시한다.</li>
+              <li>결정 이유는 dev-log보다 별도 요약에 남기는 편이 좋다.</li>
+              <li>새 세션에는 현재 목표와 Slice를 묶은 context packet이 필요하다.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="template-title">
+        <h2 id="template-title">다음 요청 템플릿</h2>
+        <div class="template">
+          <pre>모드: 분석만 / 문서만 / 구현 가능 / 커밋까지
+목적: 공개용 LLM 협업 제작 기록
+범위: 이 프로젝트 전체 세션 흐름
+포함: 질문 방식, 지침 추가, 범위 결정, 검증 방식, 잘못 해석된 지점, 개선 방법
+제외: 세션 원문, 긴 기능 연대기, 로컬 경로, 민감정보
+완료 증거: 자체 리뷰 결과, 민감정보 검색, 필요한 경우 화면 확인
+분량: 짧게, 나중에 읽을 수 있는 수준
+결과물: docs/build-process.md
+
+새 세션 context packet:
+현재 목표:
+기준 문서:
+현재 Slice:
+이번 요청 범위:
+제외:
+검증:
+보고 형식:</pre>
+        </div>
+      </section>
+
+      <p class="footer">
+        이 HTML은 <a href="build-process.md">build-process.md</a>의 공개용 시각 요약이다.
+        실제 제품 기준은 <a href="prd.md">prd.md</a>와 <a href="mvp-tasks.md">mvp-tasks.md</a>를 우선한다.
+        참고 기준: <a href="https://help.openai.com/en/articles/6654000-prompt-engineering-best-practices-for-chatgpt">OpenAI</a>,
+        <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/overview">Anthropic</a>,
+        <a href="https://learn.microsoft.com/en-us/azure/foundry/openai/concepts/prompt-engineering">Microsoft</a>.
+      </p>
+    </main>
+  </body>
+</html>
