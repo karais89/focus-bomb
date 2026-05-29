@@ -4,7 +4,7 @@ Focus Bomb은 25분 집중 세션이 끝나면 짧은 폭탄 해체 미션으로
 
 ## 현재 상태
 
-Flutter Android 프로젝트를 생성했고, 첫 화면은 `Focus Bomb` 제목만 표시하는 상태입니다.
+집중 타이머, 3단계 해체 미션, 날짜 기준 오늘 해체 카운트, 5분 휴식, 휴식 완료 후 다음 집중 흐름을 구현한 상태입니다.
 
 ## 핵심 아이디어
 
@@ -43,6 +43,7 @@ flutter run -d <device-id>
 ## 검증
 
 ```bash
+flutter analyze
 flutter test
 flutter build apk
 ```

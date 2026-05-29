@@ -144,18 +144,18 @@
 
 ## Slice 3: 오늘 카운트와 휴식
 
-상태: 대기
+상태: 완료
 
 목표: 해체 성공 보상과 5분 휴식 흐름을 완성한다.
 
 범위:
 
-- [ ] 해체 성공 시 오늘 해체한 폭탄 수 증가
-- [ ] 날짜 기준 로컬 저장
-- [ ] 5분 휴식 타이머
-- [ ] 휴식 완료 후 다음 집중 대기 화면
-- [ ] 핵심 흐름 위젯 테스트 작성
-- [ ] 검증 후 커밋
+- [x] 해체 성공 시 오늘 해체한 폭탄 수 증가
+- [x] 날짜 기준 로컬 저장
+- [x] 5분 휴식 타이머
+- [x] 휴식 완료 후 다음 집중 대기 화면
+- [x] 핵심 흐름 위젯 테스트 작성
+- [x] 검증 후 커밋
 
 제외:
 
@@ -166,19 +166,19 @@
 
 검증:
 
-- `flutter analyze`
-- `flutter test`
-- 가능하면 에뮬레이터 `flutter run`
+- `flutter analyze`: 성공
+- `flutter test`: 성공
+- `flutter run -d emulator-5554 --no-resident`: 성공
 
 의존성:
 
-- 예정: `shared_preferences`
+- 추가: `shared_preferences`
 - 이유: 오늘 날짜와 카운트 같은 작은 로컬 값을 저장하기 위해 사용한다.
 - 대체안: 파일 직접 저장은 Flutter 앱에서 관리 코드가 늘고, SQLite 계열은 현재 데이터 규모에 과하다.
 
 남은 문제:
 
-- 대기
+- Android 실행 중 `shared_preferences_android`의 향후 Kotlin Gradle Plugin 호환성 경고가 출력된다. 현재 debug 빌드와 실행은 성공했다.
 
 ## Slice 4: 비주얼/문구 폴리시
 

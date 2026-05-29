@@ -1,12 +1,19 @@
+import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:focusbomb/main.dart';
 
 void main() {
+  setUp(() {
+    SharedPreferences.setMockInitialValues({});
+  });
+
   testWidgets('shows the start screen', (WidgetTester tester) async {
     await tester.pumpWidget(const FocusBombApp());
 
     expect(find.text('Focus Bomb'), findsOneWidget);
+    expect(find.text('오늘 해체 0개'), findsOneWidget);
     expect(find.text('25분 집중 시작'), findsOneWidget);
     expect(find.text('1분 테스트 시작'), findsOneWidget);
   });
@@ -86,7 +93,17 @@ void main() {
     await tester.pump();
 
     expect(find.text('해체 성공'), findsOneWidget);
+    expect(find.text('오늘 해체 1개'), findsOneWidget);
+    expect(find.text('휴식 시작'), findsOneWidget);
     expect(find.text('해체 미션'), findsNothing);
+
+    await tester.tap(find.text('휴식 시작'));
+    await tester.pump();
+
+    expect(find.text('휴식 중'), findsOneWidget);
+    expect(find.text('05:00'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
   });
 
   testWidgets('resets the defuse mission to step one after a wrong panel tap', (
@@ -118,4 +135,94 @@ void main() {
     expect(find.text('1 / 3 단계'), findsOneWidget);
     expect(find.text('해체 미션'), findsOneWidget);
   });
+
+  testWidgets('increments today count and completes the rest timer', (
+    WidgetTester tester,
+  ) async {
+    var now = DateTime(2026, 5, 29, 9);
+
+    await tester.pumpWidget(
+      FocusBombApp(
+        testDuration: const Duration(seconds: 1),
+        restDuration: const Duration(seconds: 1),
+        now: () => now,
+      ),
+    );
+
+    await _completeTestFocusAndDefuse(
+      tester,
+      finishFocus: () {
+        now = now.add(const Duration(seconds: 2));
+      },
+    );
+
+    expect(find.text('해체 성공'), findsOneWidget);
+    expect(find.text('오늘 해체 1개'), findsOneWidget);
+    expect(find.text('휴식 시작'), findsOneWidget);
+
+    await tester.tap(find.text('휴식 시작'));
+    await tester.pump();
+
+    expect(find.text('휴식 중'), findsOneWidget);
+    expect(find.text('00:01'), findsOneWidget);
+
+    now = now.add(const Duration(seconds: 2));
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(find.text('휴식 완료'), findsOneWidget);
+    expect(find.text('오늘 해체 1개'), findsOneWidget);
+    expect(find.text('다음 집중 시작'), findsOneWidget);
+
+    await tester.tap(find.text('다음 집중 시작'));
+    await tester.pump();
+
+    expect(find.text('집중 중'), findsOneWidget);
+    expect(find.text('25:00'), findsOneWidget);
+  });
+
+  testWidgets('loads today count and ignores counts from older dates', (
+    WidgetTester tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'focus_bomb_today_date': '2026-05-29',
+      'focus_bomb_today_count': 2,
+    });
+
+    await tester.pumpWidget(FocusBombApp(now: () => DateTime(2026, 5, 29, 9)));
+    await tester.pump();
+
+    expect(find.text('오늘 해체 2개'), findsOneWidget);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    SharedPreferences.setMockInitialValues({
+      'focus_bomb_today_date': '2026-05-29',
+      'focus_bomb_today_count': 2,
+    });
+
+    await tester.pumpWidget(FocusBombApp(now: () => DateTime(2026, 5, 30, 9)));
+    await tester.pump();
+
+    expect(find.text('오늘 해체 0개'), findsOneWidget);
+  });
+}
+
+Future<void> _completeTestFocusAndDefuse(
+  WidgetTester tester, {
+  required void Function() finishFocus,
+}) async {
+  await tester.tap(find.text('1분 테스트 시작'));
+  await tester.pump();
+
+  finishFocus();
+  await tester.pump(const Duration(milliseconds: 200));
+
+  await tester.tap(find.text('해체 시작'));
+  await tester.pump();
+
+  await tester.tap(find.text('패널 1'));
+  await tester.pump();
+  await tester.tap(find.text('패널 2'));
+  await tester.pump();
+  await tester.tap(find.text('패널 3'));
+  await tester.pump();
 }

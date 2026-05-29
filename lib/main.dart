@@ -2,42 +2,70 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   runApp(const FocusBombApp());
 }
 
-enum FocusBombPhase { ready, focusing, focusComplete, defusing, defuseSuccess }
+enum FocusBombPhase {
+  ready,
+  focusing,
+  focusComplete,
+  defusing,
+  defuseSuccess,
+  resting,
+  restComplete,
+}
 
 class FocusTimerModel extends ChangeNotifier {
   FocusTimerModel({
     this.focusDuration = const Duration(minutes: 25),
     this.testDuration = const Duration(minutes: 1),
+    this.restDuration = const Duration(minutes: 5),
     DateTime Function()? now,
-  }) : _now = now ?? DateTime.now;
+  }) : _now = now ?? DateTime.now {
+    unawaited(_loadTodayDefuseCount());
+  }
 
   final Duration focusDuration;
   final Duration testDuration;
+  final Duration restDuration;
   final DateTime Function() _now;
   static const int _defusePanelCount = 3;
+  static const String _storageDateKey = 'focus_bomb_today_date';
+  static const String _storageCountKey = 'focus_bomb_today_count';
 
   FocusBombPhase _phase = FocusBombPhase.ready;
   Duration _remaining = Duration.zero;
   int _defuseStep = 0;
+  int _todayDefuseCount = 0;
   DateTime? _endsAt;
+  FocusBombPhase _timerCompletePhase = FocusBombPhase.focusComplete;
   Timer? _timer;
+  bool _isDisposed = false;
 
   FocusBombPhase get phase => _phase;
   String get remainingLabel => _formatDuration(_remaining);
   int get defuseStep => _defuseStep + 1;
   String get defuseProgressLabel => '$defuseStep / $_defusePanelCount 단계';
+  int get todayDefuseCount => _todayDefuseCount;
+  String get todayDefuseCountLabel => '오늘 해체 $_todayDefuseCount개';
 
   void startFocus() {
-    _start(focusDuration);
+    _start(
+      focusDuration,
+      activePhase: FocusBombPhase.focusing,
+      completePhase: FocusBombPhase.focusComplete,
+    );
   }
 
   void startTest() {
-    _start(testDuration);
+    _start(
+      testDuration,
+      activePhase: FocusBombPhase.focusing,
+      completePhase: FocusBombPhase.focusComplete,
+    );
   }
 
   void stop() {
@@ -46,6 +74,7 @@ class FocusTimerModel extends ChangeNotifier {
     _endsAt = null;
     _remaining = Duration.zero;
     _defuseStep = 0;
+    _timerCompletePhase = FocusBombPhase.focusComplete;
     _phase = FocusBombPhase.ready;
     notifyListeners();
   }
@@ -70,7 +99,9 @@ class FocusTimerModel extends ChangeNotifier {
 
     if (_defuseStep == _defusePanelCount - 1) {
       _defuseStep = 0;
+      _todayDefuseCount += 1;
       _phase = FocusBombPhase.defuseSuccess;
+      unawaited(_saveTodayDefuseCount());
       notifyListeners();
       return;
     }
@@ -79,12 +110,25 @@ class FocusTimerModel extends ChangeNotifier {
     notifyListeners();
   }
 
-  void _start(Duration duration) {
+  void startRest() {
+    _start(
+      restDuration,
+      activePhase: FocusBombPhase.resting,
+      completePhase: FocusBombPhase.restComplete,
+    );
+  }
+
+  void _start(
+    Duration duration, {
+    required FocusBombPhase activePhase,
+    required FocusBombPhase completePhase,
+  }) {
     _timer?.cancel();
-    _phase = FocusBombPhase.focusing;
+    _phase = activePhase;
     _remaining = duration;
     _defuseStep = 0;
     _endsAt = _now().add(duration);
+    _timerCompletePhase = completePhase;
     _timer = Timer.periodic(
       const Duration(milliseconds: 200),
       (_) => _updateRemaining(),
@@ -104,7 +148,7 @@ class FocusTimerModel extends ChangeNotifier {
       _timer = null;
       _endsAt = null;
       _remaining = Duration.zero;
-      _phase = FocusBombPhase.focusComplete;
+      _phase = _timerCompletePhase;
       notifyListeners();
       return;
     }
@@ -114,6 +158,29 @@ class FocusTimerModel extends ChangeNotifier {
       _remaining = roundedRemaining;
       notifyListeners();
     }
+  }
+
+  Future<void> _loadTodayDefuseCount() async {
+    final prefs = await SharedPreferences.getInstance();
+    final storedDate = prefs.getString(_storageDateKey);
+    final storedCount = prefs.getInt(_storageCountKey) ?? 0;
+
+    _todayDefuseCount = storedDate == _dateKey(_now()) ? storedCount : 0;
+    if (!_isDisposed) {
+      notifyListeners();
+    }
+  }
+
+  Future<void> _saveTodayDefuseCount() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(_storageDateKey, _dateKey(_now()));
+    await prefs.setInt(_storageCountKey, _todayDefuseCount);
+  }
+
+  static String _dateKey(DateTime date) {
+    final month = date.month.toString().padLeft(2, '0');
+    final day = date.day.toString().padLeft(2, '0');
+    return '${date.year}-$month-$day';
   }
 
   static Duration _ceilToSeconds(Duration duration) {
@@ -132,6 +199,7 @@ class FocusTimerModel extends ChangeNotifier {
 
   @override
   void dispose() {
+    _isDisposed = true;
     _timer?.cancel();
     super.dispose();
   }
@@ -142,11 +210,13 @@ class FocusBombApp extends StatelessWidget {
     super.key,
     this.focusDuration = const Duration(minutes: 25),
     this.testDuration = const Duration(minutes: 1),
+    this.restDuration = const Duration(minutes: 5),
     this.now,
   });
 
   final Duration focusDuration;
   final Duration testDuration;
+  final Duration restDuration;
   final DateTime Function()? now;
 
   @override
@@ -155,6 +225,7 @@ class FocusBombApp extends StatelessWidget {
       create: (_) => FocusTimerModel(
         focusDuration: focusDuration,
         testDuration: testDuration,
+        restDuration: restDuration,
         now: now,
       ),
       child: MaterialApp(
@@ -194,6 +265,8 @@ class FocusBombHome extends StatelessWidget {
                     FocusBombPhase.focusComplete => const _CompleteView(),
                     FocusBombPhase.defusing => const _DefuseView(),
                     FocusBombPhase.defuseSuccess => const _DefuseSuccessView(),
+                    FocusBombPhase.resting => const _RestView(),
+                    FocusBombPhase.restComplete => const _RestCompleteView(),
                   };
                 },
               ),
@@ -210,7 +283,7 @@ class _StartView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final timer = context.read<FocusTimerModel>();
+    final timer = context.watch<FocusTimerModel>();
 
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
@@ -224,6 +297,14 @@ class _StartView extends StatelessWidget {
           style: Theme.of(
             context,
           ).textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          timer.todayDefuseCountLabel,
+          textAlign: TextAlign.center,
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
         ),
         const SizedBox(height: 32),
         FilledButton.icon(
@@ -384,8 +465,11 @@ class _DefuseSuccessView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final timer = context.watch<FocusTimerModel>();
+
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         Icon(
           Icons.verified_outlined,
@@ -399,6 +483,101 @@ class _DefuseSuccessView extends StatelessWidget {
           style: Theme.of(
             context,
           ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          timer.todayDefuseCountLabel,
+          textAlign: TextAlign.center,
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 32),
+        FilledButton.icon(
+          onPressed: timer.startRest,
+          icon: const Icon(Icons.coffee_outlined),
+          label: const Text('휴식 시작'),
+        ),
+      ],
+    );
+  }
+}
+
+class _RestView extends StatelessWidget {
+  const _RestView();
+
+  @override
+  Widget build(BuildContext context) {
+    final timer = context.watch<FocusTimerModel>();
+
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Icon(
+          Icons.self_improvement,
+          size: 64,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+        const SizedBox(height: 16),
+        Text(
+          '휴식 중',
+          textAlign: TextAlign.center,
+          style: Theme.of(
+            context,
+          ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 16),
+        Text(
+          timer.remainingLabel,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.displayLarge?.copyWith(
+            color: const Color(0xFF20352F),
+            fontWeight: FontWeight.w700,
+          ),
+        ),
+      ],
+    );
+  }
+}
+
+class _RestCompleteView extends StatelessWidget {
+  const _RestCompleteView();
+
+  @override
+  Widget build(BuildContext context) {
+    final timer = context.watch<FocusTimerModel>();
+
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Icon(
+          Icons.flag_outlined,
+          size: 64,
+          color: Theme.of(context).colorScheme.primary,
+        ),
+        const SizedBox(height: 16),
+        Text(
+          '휴식 완료',
+          textAlign: TextAlign.center,
+          style: Theme.of(
+            context,
+          ).textTheme.headlineMedium?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 12),
+        Text(
+          timer.todayDefuseCountLabel,
+          textAlign: TextAlign.center,
+          style: Theme.of(
+            context,
+          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+        ),
+        const SizedBox(height: 32),
+        FilledButton.icon(
+          onPressed: timer.startFocus,
+          icon: const Icon(Icons.play_arrow),
+          label: const Text('다음 집중 시작'),
         ),
       ],
     );

@@ -18,6 +18,8 @@
 - [검증] Slice 1 위젯 테스트, 정적 분석, debug APK 빌드를 통과했다.
 - [앱] Slice 2로 집중 완료 후 해체 미션 진입, 3단계 패널 탭, 오답 초기화, 해체 성공 화면을 구현했다.
 - [검증] Slice 2 위젯 테스트, 정적 분석, Android 에뮬레이터 실행을 통과했다.
+- [앱] Slice 3으로 해체 성공 시 날짜 기준 오늘 카운트 저장, 5분 휴식, 휴식 완료 후 다음 집중 흐름을 구현했다.
+- [검증] Slice 3 위젯 테스트, 정적 분석, Android 에뮬레이터 실행을 통과했다.
 
 ### 결정
 
@@ -56,7 +58,11 @@
 - [앱] `flutter analyze`: 성공, `No issues found!`
 - [앱] `flutter test`: 성공, `All tests passed!`
 - [앱] `flutter run -d emulator-5554 --no-resident`: 성공, debug APK 설치 및 실행 확인
+- [앱] `flutter analyze`: 성공, `No issues found!`
+- [앱] `flutter test`: 성공, `All tests passed!`
+- [앱] `flutter run -d emulator-5554 --no-resident`: 성공, debug APK 설치 및 실행 확인
+- [앱] Android 실행 중 `shared_preferences_android`의 향후 Kotlin Gradle Plugin 호환성 경고가 출력됐으나 현재 빌드와 실행은 성공했다.
 
 ### 할 일
 
-- [앱] Slice 3으로 해체 성공 후 오늘 카운트 증가와 5분 휴식 흐름을 구현한다.
+- [UI] Slice 4로 기능이 동작하는 MVP 화면의 비주얼과 문구를 정리한다.
