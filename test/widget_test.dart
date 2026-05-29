@@ -13,7 +13,7 @@ void main() {
     await tester.pumpWidget(const FocusBombApp());
 
     expect(find.text('Focus Bomb'), findsOneWidget);
-    expect(find.text('오늘 해체 0개'), findsOneWidget);
+    expect(find.text('오늘 완료 0회'), findsOneWidget);
     expect(find.text('25분 집중 시작'), findsOneWidget);
     expect(find.text('1분 테스트 시작'), findsOneWidget);
   });
@@ -54,7 +54,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
 
     expect(find.text('집중 완료'), findsOneWidget);
-    expect(find.text('해체 시작'), findsOneWidget);
+    expect(find.text('퍼즐 시작'), findsOneWidget);
     expect(find.text('25분 집중 시작'), findsNothing);
   });
 
@@ -73,30 +73,30 @@ void main() {
     now = now.add(const Duration(seconds: 2));
     await tester.pump(const Duration(milliseconds: 200));
 
-    await tester.tap(find.text('해체 시작'));
+    await tester.tap(find.text('퍼즐 시작'));
     await tester.pump();
 
-    expect(find.text('해체 미션'), findsOneWidget);
+    expect(find.text('퍼즐 해체'), findsOneWidget);
     expect(find.text('1 / 3 단계'), findsOneWidget);
 
-    await tester.tap(find.text('패널 1'));
+    await tester.tap(find.text('토이 패널 1'));
     await tester.pump();
 
     expect(find.text('2 / 3 단계'), findsOneWidget);
 
-    await tester.tap(find.text('패널 2'));
+    await tester.tap(find.text('토이 패널 2'));
     await tester.pump();
 
     expect(find.text('3 / 3 단계'), findsOneWidget);
 
-    await tester.tap(find.text('패널 3'));
+    await tester.tap(find.text('토이 패널 3'));
     await tester.pump();
 
-    expect(find.text('해체 성공'), findsOneWidget);
-    expect(find.text('오늘 해체 1개'), findsOneWidget);
+    expect(find.text('퍼즐 완료'), findsOneWidget);
+    expect(find.text('오늘 완료 1회'), findsOneWidget);
     expect(find.text('휴식 시작'), findsOneWidget);
     expect(find.text('1분 휴식 테스트'), findsOneWidget);
-    expect(find.text('해체 미션'), findsNothing);
+    expect(find.text('퍼즐 해체'), findsNothing);
 
     await tester.tap(find.text('휴식 시작'));
     await tester.pump();
@@ -122,19 +122,19 @@ void main() {
     now = now.add(const Duration(seconds: 2));
     await tester.pump(const Duration(milliseconds: 200));
 
-    await tester.tap(find.text('해체 시작'));
+    await tester.tap(find.text('퍼즐 시작'));
     await tester.pump();
 
-    await tester.tap(find.text('패널 1'));
+    await tester.tap(find.text('토이 패널 1'));
     await tester.pump();
 
     expect(find.text('2 / 3 단계'), findsOneWidget);
 
-    await tester.tap(find.text('패널 3'));
+    await tester.tap(find.text('토이 패널 3'));
     await tester.pump();
 
     expect(find.text('1 / 3 단계'), findsOneWidget);
-    expect(find.text('해체 미션'), findsOneWidget);
+    expect(find.text('퍼즐 해체'), findsOneWidget);
   });
 
   testWidgets('increments today count and completes the rest timer', (
@@ -157,8 +157,8 @@ void main() {
       },
     );
 
-    expect(find.text('해체 성공'), findsOneWidget);
-    expect(find.text('오늘 해체 1개'), findsOneWidget);
+    expect(find.text('퍼즐 완료'), findsOneWidget);
+    expect(find.text('오늘 완료 1회'), findsOneWidget);
     expect(find.text('휴식 시작'), findsOneWidget);
 
     await tester.tap(find.text('휴식 시작'));
@@ -171,7 +171,7 @@ void main() {
     await tester.pump(const Duration(milliseconds: 200));
 
     expect(find.text('휴식 완료'), findsOneWidget);
-    expect(find.text('오늘 해체 1개'), findsOneWidget);
+    expect(find.text('오늘 완료 1회'), findsOneWidget);
     expect(find.text('다음 집중 시작'), findsOneWidget);
 
     await tester.tap(find.text('다음 집중 시작'));
@@ -225,7 +225,7 @@ void main() {
     await tester.pumpWidget(FocusBombApp(now: () => DateTime(2026, 5, 29, 9)));
     await tester.pump();
 
-    expect(find.text('오늘 해체 2개'), findsOneWidget);
+    expect(find.text('오늘 완료 2회'), findsOneWidget);
 
     await tester.pumpWidget(const SizedBox.shrink());
     SharedPreferences.setMockInitialValues({
@@ -236,7 +236,7 @@ void main() {
     await tester.pumpWidget(FocusBombApp(now: () => DateTime(2026, 5, 30, 9)));
     await tester.pump();
 
-    expect(find.text('오늘 해체 0개'), findsOneWidget);
+    expect(find.text('오늘 완료 0회'), findsOneWidget);
   });
 }
 
@@ -250,13 +250,13 @@ Future<void> _completeTestFocusAndDefuse(
   finishFocus();
   await tester.pump(const Duration(milliseconds: 200));
 
-  await tester.tap(find.text('해체 시작'));
+  await tester.tap(find.text('퍼즐 시작'));
   await tester.pump();
 
-  await tester.tap(find.text('패널 1'));
+  await tester.tap(find.text('토이 패널 1'));
   await tester.pump();
-  await tester.tap(find.text('패널 2'));
+  await tester.tap(find.text('토이 패널 2'));
   await tester.pump();
-  await tester.tap(find.text('패널 3'));
+  await tester.tap(find.text('토이 패널 3'));
   await tester.pump();
 }

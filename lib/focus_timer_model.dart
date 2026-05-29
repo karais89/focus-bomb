@@ -47,7 +47,7 @@ class FocusTimerModel extends ChangeNotifier {
   int get defuseStep => _defuseStep + 1;
   String get defuseProgressLabel => '$defuseStep / $_defusePanelCount 단계';
   int get todayDefuseCount => _todayDefuseCount;
-  String get todayDefuseCountLabel => '오늘 해체 $_todayDefuseCount개';
+  String get todayDefuseCountLabel => '오늘 완료 $_todayDefuseCount회';
 
   void startFocus() {
     _start(

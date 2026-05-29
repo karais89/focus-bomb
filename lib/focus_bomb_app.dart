@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import 'focus_bomb_style.dart';
 import 'focus_timer_model.dart';
 import 'screens/focus_bomb_home.dart';
 
@@ -32,13 +33,30 @@ class FocusBombApp extends StatelessWidget {
       ),
       child: MaterialApp(
         title: 'Focus Bomb',
+        debugShowCheckedModeBanner: false,
         theme: ThemeData(
           colorScheme: ColorScheme.fromSeed(
-            seedColor: const Color(0xFF2F6F5E),
-            primary: const Color(0xFF2F6F5E),
-            secondary: const Color(0xFFD9953D),
+            seedColor: FocusBombPalette.primary,
+            primary: FocusBombPalette.primary,
+            secondary: FocusBombPalette.accent,
+            surface: FocusBombPalette.surface,
+            onSurface: FocusBombPalette.ink,
           ),
-          scaffoldBackgroundColor: const Color(0xFFF7F3EA),
+          scaffoldBackgroundColor: FocusBombPalette.background,
+          filledButtonTheme: FilledButtonThemeData(
+            style: FilledButton.styleFrom(
+              minimumSize: const Size.fromHeight(52),
+              textStyle: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ),
+          outlinedButtonTheme: OutlinedButtonThemeData(
+            style: OutlinedButton.styleFrom(
+              foregroundColor: FocusBombPalette.primaryDark,
+              minimumSize: const Size.fromHeight(52),
+              side: const BorderSide(color: FocusBombPalette.outline),
+              textStyle: const TextStyle(fontWeight: FontWeight.w700),
+            ),
+          ),
           useMaterial3: true,
         ),
         home: const FocusBombHome(),

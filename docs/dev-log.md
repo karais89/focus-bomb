@@ -9,11 +9,17 @@
 - [앱] 사용자용 5분 휴식과 내부 테스트용 1분 휴식이 같은 휴식 타이머 경로를 사용하도록 정리했다.
 - [앱] PRD의 화면별 파일 분리 기준에 맞춰 앱 시작점, 상태 모델, 화면 파일을 분리했다.
 - [검증] Slice 4 위젯 테스트, 정적 분석, Android 에뮬레이터 실행을 통과했다.
+- [UI] Slice 5로 `01-calm-desk-defuse` 기준의 차분한 색상과 공통 화면 밀도를 적용했다.
+- [UI] 앱 문구를 `오늘 완료`, `퍼즐 해체`, `토이 패널` 중심으로 정리해 실제 폭발물 연상을 줄였다.
+- [문서] README, PRD, 제품 브리프의 카운트와 퍼즐 표현을 현재 앱 문구와 맞췄다.
+- [검증] 배너 없는 핵심 화면 7개를 `docs/screenshots`에 저장하고, 정적 분석, 위젯 테스트, Android 에뮬레이터 실행을 통과했다.
 
 ### 결정
 
 - `1분 휴식 테스트`는 개발/내부 테스트용 흐름으로 기록하고, PRD의 사용자용 MVP 흐름에는 추가하지 않는다.
 - 기존 비주얼/문구 폴리시는 Slice 5로 미루고, 이미지 생성과 적용은 Slice 6으로 분리한다.
+- 화면 카운트 문구는 `오늘 해체 n개` 대신 `오늘 완료 n회`로 둔다.
+- 앱 내부 해체 미션 표현은 `퍼즐 해체`와 `토이 패널`을 사용한다.
 
 ### 검증 결과
 
@@ -22,11 +28,16 @@
 - [앱] `flutter test`: 성공, `All tests passed!`
 - [앱] `flutter run -d emulator-5554 --no-resident`: 성공, debug APK 설치 및 실행 확인
 - [앱] Android 실행 중 `shared_preferences_android`의 향후 Kotlin Gradle Plugin 호환성 경고가 출력됐으나 현재 빌드와 실행은 성공했다.
+- [앱] `dart format lib test`: 성공, `Formatted 14 files (0 changed)`
+- [앱] `flutter analyze`: 성공, `No issues found!`
+- [앱] `flutter test`: 성공, `All tests passed!`
+- [앱] `flutter run -d emulator-5554 --no-resident`: 성공, debug APK 설치 및 실행 확인
+- [검증] `docs/screenshots`에 7개 핵심 화면 캡처 저장: 시작, 집중 중, 집중 완료, 퍼즐 해체, 퍼즐 완료, 휴식 중, 휴식 완료
 
 ### 할 일
 
-- [UI] Slice 5로 기능이 동작하는 MVP 화면의 비주얼과 문구를 정리한다.
 - [아트] Slice 6에서 이미지 생성과 적용 범위를 확정한다.
+- [출시] 공개 제출 전 내부 테스트용 1분 버튼 노출 여부를 다시 판단한다.
 
 ## 2026-05-29
 

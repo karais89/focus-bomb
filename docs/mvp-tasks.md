@@ -215,17 +215,17 @@
 
 ## Slice 5: 비주얼/문구 폴리시
 
-상태: 대기
+상태: 완료
 
 목표: 기능이 동작하는 MVP 화면을 차분한 포커스 앱 톤으로 정리한다.
 
 범위:
 
-- [ ] `01-calm-desk-defuse` 톤을 기준으로 색상과 화면 밀도 정리
-- [ ] 실제 폭발물처럼 보이지 않는 토이/퍼즐 장치 표현 유지
-- [ ] 한국어 기능 중심 문구 정리
-- [ ] 핵심 화면 캡처를 `docs/screenshots`에 보관
-- [ ] 검증 후 커밋
+- [x] `01-calm-desk-defuse` 톤을 기준으로 색상과 화면 밀도 정리
+- [x] 실제 폭발물처럼 보이지 않는 토이/퍼즐 장치 표현 유지
+- [x] 한국어 기능 중심 문구 정리
+- [x] 핵심 화면 캡처를 `docs/screenshots`에 보관
+- [x] 검증 후 커밋
 
 제외:
 
@@ -235,13 +235,17 @@
 
 검증:
 
-- `flutter analyze`
-- `flutter test`
-- 에뮬레이터 화면 확인
+- `dart format lib test`: 성공
+- `flutter analyze`: 성공
+- `flutter test`: 성공
+- `flutter run -d emulator-5554 --no-resident`: 성공
+- `docs/screenshots/*.png`: 7개 핵심 화면 캡처 저장, 각 1080 x 2400 PNG
+- 에뮬레이터 화면 확인: 시작, 집중 중, 집중 완료, 퍼즐 해체, 퍼즐 완료, 휴식 중, 휴식 완료 확인
 
 남은 문제:
 
-- 대기
+- Android 실행 중 `shared_preferences_android`의 향후 Kotlin Gradle Plugin 호환성 경고가 출력된다. 현재 debug 빌드와 실행은 성공했다.
+- 공개 제출 전 `1분 테스트 시작`과 `1분 휴식 테스트` 버튼 노출 유지 여부를 다시 판단해야 한다.
 
 ## Slice 6: 이미지 생성과 적용
 

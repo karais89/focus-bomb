@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../focus_timer_model.dart';
+import 'focus_screen_layout.dart';
 
 class StartView extends StatelessWidget {
   const StartView({super.key});
@@ -10,28 +11,11 @@ class StartView extends StatelessWidget {
   Widget build(BuildContext context) {
     final timer = context.watch<FocusTimerModel>();
 
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
-      crossAxisAlignment: CrossAxisAlignment.stretch,
+    return FocusScreenLayout(
+      icon: Icons.timer_outlined,
+      title: 'Focus Bomb',
+      subtitle: timer.todayDefuseCountLabel,
       children: [
-        const Icon(Icons.timer_outlined, size: 56, color: Color(0xFF2F6F5E)),
-        const SizedBox(height: 16),
-        Text(
-          'Focus Bomb',
-          textAlign: TextAlign.center,
-          style: Theme.of(
-            context,
-          ).textTheme.headlineLarge?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 12),
-        Text(
-          timer.todayDefuseCountLabel,
-          textAlign: TextAlign.center,
-          style: Theme.of(
-            context,
-          ).textTheme.titleMedium?.copyWith(fontWeight: FontWeight.w700),
-        ),
-        const SizedBox(height: 32),
         FilledButton.icon(
           onPressed: timer.startFocus,
           icon: const Icon(Icons.play_arrow),
