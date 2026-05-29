@@ -41,3 +41,23 @@ Slice 6 실행 전 아이콘, 앱 내 이미지, Google Play 제출용 이미지
 | `generated/03-paper-cutout-puzzle.png` | 가볍고 구현 친화적이다. 다만 폭탄 해체보다는 퍼즐 카드 앱처럼 보인다. |
 | `generated/04-bright-neon-panel.png` | 실제 폭발물 연상이 가장 적다. 대신 Focus Bomb 고유성이 약해질 수 있다. |
 | `generated/05-friendly-bomb-squad.png` | 캐릭터성은 좋지만 검은 구형 장치가 폭탄 이미지를 조금 더 떠올리게 한다. 보조 후보로 둔다. |
+| `generated/focus-bomb-icon-source.png` | Slice 6 선택 원본. 토마토형 집중 타이머와 체크 모양 토이 퍼즐 요소가 작게도 읽힌다. |
+| `generated/focus-bomb-play-icon-512.png` | Slice 6 제출용 512px 아이콘 후보. Android 런처 아이콘 리사이즈 원본으로도 사용했다. |
+
+## Slice 6 선택 결과
+
+선택 이미지: `generated/focus-bomb-icon-source.png`
+
+적용 위치:
+
+- `generated/focus-bomb-play-icon-512.png`: Google Play listing icon 후보
+- `android/app/src/main/res/mipmap-*/ic_launcher.png`: Android 런처 아이콘
+
+선택 이유:
+
+- `01-calm-desk-defuse` 방향의 차분한 생산성 앱 톤을 유지한다.
+- 토마토형 타이머, 시계 다이얼, 체크 모양 연결선으로 `집중 타이머 + 완료 퍼즐`이 읽힌다.
+- 텍스트, 숫자, 배지, 워터마크가 없어 앱/스토어 아이콘 후보로 쓰기 쉽다.
+- 실제 폭발물, 화재, 연기, 무기, 군사 장비 표현이 없다.
+
+앱 내부 화면 이미지는 이번 Slice에서 추가하지 않았다. 현재 UI가 충분히 단순하고, 작은 MVP 화면에 보조 이미지를 넣으면 정보 밀도만 늘어날 수 있기 때문이다.
