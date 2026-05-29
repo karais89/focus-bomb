@@ -13,6 +13,7 @@
 - [아트] `docs/product_brief.md` 기준으로 5개 아트 콘셉트와 대표 이미지를 만들었다.
 - [문서] `docs/art/README.md`에 아트 시안 목록, 추천 방향, 빠른 판정을 정리했다.
 - [문서] MVP 기준을 `docs/prd.md`로 분리하고, Slice 실행 관리는 `docs/mvp-tasks.md`로 추적하기로 정했다.
+- [문서] PRD 리뷰 후 `provider` 도입 시점, 해체 미션 진입 버튼, 서명된 AAB 기준을 명확히 했다.
 
 ### 결정
 

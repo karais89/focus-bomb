@@ -70,6 +70,7 @@
 
 - [ ] 25분 집중 시작
 - [ ] 1분 테스트 시작
+- [ ] `provider` 추가 및 Provider 상태 기반 화면 전환 구성
 - [ ] 집중 중 남은 시간 `MM:SS` 표시
 - [ ] `중단`을 누르면 확인 없이 시작 화면 복귀
 - [ ] 시간이 끝나면 완료 화면 표시
@@ -95,6 +96,12 @@
 테스트 기준:
 
 - 테스트용 짧은 duration을 주입해 완료 상태를 빠르게 검증한다.
+
+의존성:
+
+- 예정: `provider`
+- 이유: PRD가 상태 관리를 Provider 기반으로 고정했고, 시작/집중/완료 화면 전환 상태를 앱 전역에서 단순하게 공유하기 위해 사용한다.
+- 대체안: `setState`만으로 Slice 1은 구현할 수 있지만, Slice 2 이후 해체/휴식/카운트 흐름이 붙으면 상위 위젯 상태가 빠르게 커진다.
 
 남은 문제:
 
@@ -212,7 +219,8 @@
 - [ ] README 현재 상태 갱신
 - [ ] 기본 스토어 메타 초안 작성
 - [ ] 핵심 화면 캡처 정리
-- [ ] `flutter build appbundle` 성공
+- [ ] repo 밖 서명 키와 비밀번호로 release signing 설정 확인
+- [ ] `flutter build appbundle`로 서명된 AAB 생성 확인
 - [ ] 제출 준비 상태 기록
 - [ ] 검증 후 커밋
 
@@ -228,6 +236,7 @@
 - `flutter analyze`
 - `flutter test`
 - `flutter build appbundle`
+- 생성된 AAB가 release signing 설정을 사용했는지 확인
 - 가능하면 에뮬레이터 `flutter run`
 
 남은 문제:
