@@ -1,0 +1,35 @@
+Concept: Paper Cutout Puzzle
+
+Intent:
+종이 오브젝트와 스티커 같은 형태로 가볍게 만든다. 구현 화면도 단순한 카드, 버튼, 아이콘 중심으로 갈 수 있어 MVP에 잘 맞는다.
+
+Visual notes:
+- Mood: approachable, handmade, light puzzle
+- Shapes: paper timer, sticker wires, flat panels, soft shadows
+- Palette: white paper, ink black, cherry red, mint green, butter yellow
+- Avoid: premium 3D 요구가 큰 방향, 사실적인 폭탄, 복잡한 배경
+
+App icon prompt:
+```
+A friendly mobile app icon in paper cutout style, a round pomodoro timer with a tiny fuse-like clock handle, three sticker-like colored wires arranged as a simple puzzle, layered paper shadows, cherry red, mint green, butter yellow, white paper background, clean centered silhouette, no text, no numbers, no realistic bomb details
+```
+
+Main screen key visual prompt:
+```
+Mobile portrait illustration for a focus timer app, layered paper cutout desk scene with a simple round focus timer, small sticker wires, a checkmark badge, and soft paper shadows, handmade but polished, white paper background with cherry red, mint green, butter yellow accents, calm and playful, no text, no logo, no realistic explosive
+```
+
+Defuse mission asset prompt:
+```
+Paper cutout mobile puzzle panel, three large sticker-like controls on a flat paper board: switch, wire plug, dial, clear simple shapes, soft layered shadows, cherry red, mint green, butter yellow, ink black outlines, isolated on transparent background, no text, no labels, no realistic bomb
+```
+
+Play Store feature graphic prompt:
+```
+Wide 16:9 paper cutout promotional illustration for a focus timer game, left side shows a calm paper desk timer, right side shows a simple three-step paper puzzle panel, sticker wires and checkmark reward, bright white paper base, cherry red, mint green, butter yellow accents, clean friendly composition, no text, no logos, no realism
+```
+
+Negative prompt:
+```
+photorealistic, real explosive, weapon, fire, smoke, explosion, dark military theme, horror, heavy sci-fi, complex mechanical parts, tiny text, watermark, logo
+```

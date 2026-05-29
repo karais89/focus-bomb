@@ -1,0 +1,35 @@
+Concept: Bright Neon Panel
+
+Intent:
+스토어에서 더 강하게 눈에 띄는 방향이다. 다만 MVP 앱이 과하게 복잡해 보이지 않도록 밝은 배경과 단순한 조작부를 유지해야 한다.
+
+Visual notes:
+- Mood: energetic, clean tension, quick mission
+- Shapes: glowing ring timer, simple panels, neon accent lines
+- Palette: near-white, charcoal, cyan, coral, lime
+- Avoid: 어두운 사이버펑크, 복잡한 HUD, 폭발 장면, 과한 이펙트
+
+App icon prompt:
+```
+A bright neon mobile app icon for a gamified focus timer, a clean circular countdown ring surrounding a harmless toy bomb timer shape, three tiny glowing puzzle nodes, near-white background, charcoal core shape, cyan, coral, and lime accents, crisp modern game UI style, high contrast, no text, no numbers, no realistic explosive parts
+```
+
+Main screen key visual prompt:
+```
+Mobile portrait key visual for a focus timer app, a clean bright interface scene with a glowing circular timer and a simple toy defuse panel below it, cyan coral and lime accent lights on a near-white background, energetic but not dark, modern mobile game UI illustration, minimal shapes, no text, no logos, no realistic bomb
+```
+
+Defuse mission asset prompt:
+```
+Isolated bright neon puzzle control panel for a mobile app, three large rounded controls connected by simple glowing lines, one switch, one cable plug, one dial, charcoal panel with cyan coral and lime accents, clean readable phone-sized shapes, transparent background, no text, no labels, no real explosive details
+```
+
+Play Store feature graphic prompt:
+```
+Wide 16:9 promotional illustration for an energetic focus timer mini game, glowing circular focus timer on one side and a simple three-step defuse panel on the other, near-white background with charcoal shapes, cyan coral and lime highlights, crisp app-store-ready composition, no text, no logos, no fire, no explosion, no realistic bomb
+```
+
+Negative prompt:
+```
+dark cyberpunk city, realistic bomb, weapon, fire, smoke, explosion, military, horror, cluttered HUD, dense tiny controls, unreadable text, watermark, logo, dangerous wiring diagram
+```

@@ -1,0 +1,35 @@
+Concept: Calm Desk Defuse
+
+Intent:
+차분한 포커스 앱처럼 보이되, 세션 종료 후 짧은 퍼즐을 해결한다는 게임성을 은근하게 보여준다. Google Play 첫 제출용으로 가장 안전한 방향이다.
+
+Visual notes:
+- Mood: calm, focused, small reward, no danger
+- Shapes: rounded timer, simplified toy bomb silhouette, three colored wires, clean desk
+- Palette: warm off-white, graphite, tomato red, sage green, soft yellow
+- Avoid: realistic explosive, smoke, fire, military props, scary countdown, gore, text inside image
+
+App icon prompt:
+```
+A polished mobile app icon for a focus timer game, a cute round pomodoro timer shaped like a toy bomb, tiny clock dial on the front, three simple colored wires forming check marks, soft 3D clay style, rounded shapes, warm off-white background, tomato red and sage green accents, centered composition, friendly and calm, high contrast silhouette, no text, no numbers, no realistic explosive details
+```
+
+Main screen key visual prompt:
+```
+Mobile portrait illustration for a focus timer app, a quiet desk setup with a rounded toy bomb timer beside a notebook and a small cup, soft morning light, clean minimal workspace, subtle game-like reward feeling, three simple colored wires visible as a harmless puzzle motif, warm off-white background, graphite UI-friendly shadows, calm productivity mood, flat 3D illustration, no text, no logos, no realistic bomb parts
+```
+
+Defuse mission asset prompt:
+```
+Simplified puzzle panel for a mobile game, close-up of a harmless toy defuse device with three large modules: a toggle switch, a colored wire connector, and a small dial, rounded plastic parts, clean readable shapes, tomato red, sage green, soft yellow, graphite outline, friendly puzzle toy aesthetic, isolated on transparent background, no text, no labels, no realism
+```
+
+Play Store feature graphic prompt:
+```
+Wide 16:9 promotional illustration for a gamified focus timer app, calm desk scene on the left with a soft rounded focus timer, playful toy defuse panel on the right with three simple puzzle steps, warm off-white background, tomato red and sage green accents, modern clean 3D illustration, productivity meets tiny game reward, no text, no logos, no realistic explosive or dangerous details
+```
+
+Negative prompt:
+```
+photorealistic bomb, real explosive, weapon, fire, smoke, explosion, military, wires tutorial, gore, panic, horror, complex machinery, tiny unreadable UI text, watermark, logo, brand name
+```

@@ -1,0 +1,35 @@
+Concept: Retro Control Room
+
+Intent:
+해체 미션을 작은 아케이드 조작판처럼 보이게 만든다. 앱이 단순 타이머가 아니라 "집중 완료 후 미니 게임"이라는 점을 빠르게 전달한다.
+
+Visual notes:
+- Mood: playful tension, arcade puzzle, controlled countdown
+- Shapes: chunky buttons, segmented timer, safe toy control panel
+- Palette: charcoal, cream, coral red, electric green, amber
+- Avoid: overly dark sci-fi, complex HUD, real bomb references, unreadable details
+
+App icon prompt:
+```
+A mobile app icon for a retro focus timer mini game, a chunky arcade-style countdown timer with a tiny harmless fuse shape on top, three bold colored buttons underneath, coral red and electric green accents, cream highlights on charcoal background, clean vector-like 3D style, strong silhouette, playful tension, no text, no numbers, no realistic bomb details
+```
+
+Main screen key visual prompt:
+```
+Mobile portrait key art for a gamified focus timer, a compact retro control room desk with a large rounded countdown device and three chunky puzzle buttons, soft amber glow, coral red and electric green accents, simple shapes readable on a phone, playful arcade mood, not scary, no text, no logos, no realistic explosive components
+```
+
+Defuse mission asset prompt:
+```
+Isolated mobile game puzzle panel, retro arcade control panel with three clear steps: a large switch, three colored cable plugs, and a rotating dial, chunky rounded plastic, cream panel surface, charcoal edges, coral red, amber, electric green accents, clean flat 3D render, transparent background, no text, no labels, no realistic bomb
+```
+
+Play Store feature graphic prompt:
+```
+Wide 16:9 promotional art for a focus timer with a short defuse mini game, retro arcade control panel across the foreground, calm productivity desk elements in the background, chunky buttons, simple colored wires as a puzzle motif, cream and charcoal base with coral red, amber, electric green accents, polished game UI illustration, no text, no logos, no real weapon or explosive
+```
+
+Negative prompt:
+```
+real bomb, realistic explosives, military equipment, gun, fire, explosion, smoke, fear, horror, cyberpunk clutter, excessive dark blue, tiny text, logo, watermark, dangerous instruction diagram
+```

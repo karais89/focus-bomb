@@ -1,0 +1,35 @@
+Concept: Friendly Bomb Squad
+
+Intent:
+작은 캐릭터가 집중 완료를 축하하고 퍼즐을 도와주는 느낌을 준다. 캐릭터성이 생기지만, 앱 기능이 커 보이지 않게 보조 이미지로만 쓰는 것이 좋다.
+
+Visual notes:
+- Mood: friendly, rewarding, small victory
+- Shapes: tiny helper character, rounded toy timer, check badge
+- Palette: cream, charcoal, tomato red, sky blue, lemon yellow
+- Avoid: 유아용 게임처럼 보이는 과한 귀여움, 마스코트 중심 앱처럼 보이는 구성
+
+App icon prompt:
+```
+A friendly mobile app icon for a focus timer game, a tiny rounded helper character wearing simple safety goggles next to a toy pomodoro bomb timer, three colored puzzle wires and a small check badge, cream background, tomato red, sky blue, lemon yellow accents, polished 3D sticker style, warm and focused, no text, no numbers, no realistic bomb parts
+```
+
+Main screen key visual prompt:
+```
+Mobile portrait illustration for a gamified focus timer, a tiny friendly helper character beside a rounded toy focus timer on a clean desk, small check badge suggesting completed focus session, three colored wires as harmless puzzle motif, cream background, tomato red, sky blue, lemon yellow accents, polished sticker-like 3D style, no text, no logos, no realistic explosive
+```
+
+Defuse mission asset prompt:
+```
+Friendly mobile game puzzle asset, a small helper character pointing at a simplified toy defuse panel with three oversized controls: switch, wire plug, dial, rounded shapes, cream and charcoal base with tomato red, sky blue, lemon yellow accents, transparent background, no text, no labels, no real bomb
+```
+
+Play Store feature graphic prompt:
+```
+Wide 16:9 promotional illustration for a focus timer app with a tiny defuse reward, clean desk scene with a rounded toy timer, a small friendly helper character, and a simple three-step puzzle panel, cream background, tomato red, sky blue, lemon yellow accents, polished 3D sticker style, no text, no logos, no real explosive or dangerous details
+```
+
+Negative prompt:
+```
+realistic bomb, real explosive, military, weapon, fire, smoke, explosion, horror, panic, overly cute baby toy style, mascot taking over the whole composition, tiny text, watermark, logo
+```
