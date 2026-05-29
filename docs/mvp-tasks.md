@@ -285,6 +285,7 @@
 - 보정: `flutter build apk --debug`: 성공
 - 보정: `flutter run -d emulator-5554 --no-resident`: 성공
 - 보정: `docs/screenshots/*.png` 7개 핵심 화면 캡처 갱신
+- 투명 배경 보정: chroma-key 원본을 alpha PNG로 변환하고 `assets/icons/*.png` 16개가 256 x 256, alpha 포함, 네 모서리 alpha 0임을 확인
 
 남은 문제:
 
@@ -295,12 +296,14 @@
 - 최초 완료 판단은 `앱 또는 제출 자료`를 런처/스토어 아이콘 중심으로 좁게 해석해 앱 내부 아이콘 적용을 빠뜨렸다.
 - `docs/art/slice-6-in-app-icon-prompts.md`에 16개 앱 내부 아이콘 생성 프롬프트와 파일 매핑을 추가했다.
 - `assets/icons`를 Flutter asset으로 등록하고 현재 화면에서 쓰던 Material icon 대부분을 이미지 asset으로 교체했다.
+- 배경이 있는 인앱 아이콘은 단색 chroma-key 원본을 다시 생성한 뒤 투명 PNG로 보정했다.
 
 재발 방지:
 
 - 이미지 관련 Slice에서는 `런처/스토어 아이콘`과 `앱 내부 아이콘`을 별도 완료 조건으로 둔다.
 - `앱 아이콘`이라는 표현만 있으면 home launcher icon인지, Flutter 화면 내부 이미지 icon인지 먼저 분리한다.
 - 완료 보고 전에 “생성했다”와 “실제 앱에서 렌더링된다”를 별도 증거로 확인한다.
+- 투명 배경이 필요한 bitmap 자산은 “투명 PNG인지”와 “모서리 alpha가 0인지”를 별도 검증으로 둔다.
 
 ## Slice 7: 내부 테스트 제출 준비
 

@@ -44,6 +44,8 @@ Slice 6 실행 전 아이콘, 앱 내 이미지, Google Play 제출용 이미지
 | `generated/focus-bomb-icon-source.png` | Slice 6 선택 원본. 토마토형 집중 타이머와 체크 모양 토이 퍼즐 요소가 작게도 읽힌다. |
 | `generated/focus-bomb-play-icon-512.png` | Slice 6 제출용 512px 아이콘 후보. Android 런처 아이콘 리사이즈 원본으로도 사용했다. |
 | `generated/in-app-icons/icon-sheet-source.png` | Slice 6 보정 원본. 앱 내부에서 쓸 16개 아이콘을 4x4 시트로 생성했다. |
+| `generated/in-app-icons/icon-sheet-chroma-source.png` | 투명 배경 보정용 chroma-key 원본. |
+| `generated/in-app-icons/icon-sheet-transparent.png` | chroma-key 배경을 alpha로 제거한 16개 인앱 아이콘 시트. |
 
 ## Slice 6 선택 결과
 
@@ -64,6 +66,8 @@ Slice 6 실행 전 아이콘, 앱 내 이미지, Google Play 제출용 이미지
 ## Slice 6 보정 결과
 
 처음 Slice 6 적용은 런처/스토어 아이콘에만 치우쳤다. 보정 작업에서는 `assets/icons` 아래 16개 인앱 아이콘을 추가하고, 화면 헤더, 버튼, 퍼즐 패널, 오늘 완료 카운트에 실제로 연결했다.
+
+추가 보정에서는 인앱 아이콘 배경을 단색 chroma-key 제거 방식으로 투명 PNG로 교체했다. 앱이 실제로 참조하는 `assets/icons` 파일과 문서 보관용 `generated/in-app-icons` 개별 PNG를 같은 투명 자산으로 맞췄다.
 
 프롬프트와 파일 매핑은 `slice-6-in-app-icon-prompts.md`에 따로 기록한다.
 

@@ -19,6 +19,8 @@
 - [아트] Slice 6 보정으로 앱 내부에서 실제 사용하는 16개 이미지 아이콘 세트를 생성했다.
 - [앱] 화면 헤더, 버튼, 퍼즐 패널, 오늘 완료 카운트에 `assets/icons` 이미지를 연결했다.
 - [문서] 런처/스토어 아이콘과 앱 내부 아이콘을 분리해 확인하는 재발 방지 기준을 기록했다.
+- [아트] 앱 내부 아이콘 배경을 chroma-key 제거 방식으로 투명 PNG로 보정했다.
+- [검증] 16개 인앱 아이콘이 alpha를 포함하고 네 모서리가 투명한지 확인했다.
 
 ### 결정
 
@@ -52,6 +54,7 @@
 - [앱] `flutter build apk --debug`: 성공, `build/app/outputs/flutter-apk/app-debug.apk` 생성
 - [앱] `flutter run -d emulator-5554 --no-resident`: 성공, debug APK 설치 및 실행 확인
 - [검증] 앱 내부 이미지 아이콘이 반영된 7개 핵심 화면 캡처를 `docs/screenshots`에 갱신
+- [아트] `assets/icons/*.png` 16개 투명 배경 확인: 각 256 x 256 PNG, alpha 포함, 네 모서리 alpha 0
 
 ### 할 일
 

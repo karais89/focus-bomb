@@ -10,6 +10,7 @@
 
 - 현재 앱 화면과 버튼에 대응하는 16개 인앱 아이콘 생성
 - 생성 원본 시트와 개별 PNG 보관
+- 투명 배경 보정용 chroma-key 원본과 투명 PNG 시트 보관
 - Flutter asset으로 등록해 실제 화면에서 렌더링
 - 런처/스토어 아이콘과 앱 내부 아이콘 용도 분리 기록
 
@@ -23,6 +24,7 @@
 성공 기준:
 
 - `assets/icons/*.png` 16개가 앱 asset으로 등록되어 있다.
+- 개별 인앱 아이콘은 투명 배경을 가진 256 x 256 PNG다.
 - 시작, 집중, 완료, 퍼즐, 휴식 화면에서 Material icon 대신 이미지 아이콘이 보인다.
 - 퍼즐 패널 버튼도 이미지 아이콘을 사용한다.
 - 프롬프트와 파일 매핑이 문서에 남아 있다.
@@ -39,11 +41,28 @@ Icon order, left to right, top to bottom: 1 rounded focus timer, 2 active focus 
 Constraints: no text, no numbers, no labels, no app name, no logo wordmark, no watermark, no realistic explosive parts, no detonator, no fire, no smoke, no sparks, no weapon, no military cues. The toy defuse elements must look like harmless rounded puzzle UI modules, not a real device.
 ```
 
+## 투명 배경 보정 프롬프트
+
+```text
+Use case: logo-brand
+Asset type: transparent-ready in-app icon sprite sheet for a Flutter focus timer app
+Primary request: Create one square 4 by 4 grid sprite sheet containing 16 separate small app icons, each centered in its own equal square cell with generous padding.
+Background requirement: The entire background behind and between every icon must be perfectly flat solid #00ff00 chroma-key green for background removal. No shadows, gradients, textures, reflections, borders, cell backgrounds, panels, rounded cards, or lighting variation on the green background. Do not use #00ff00 anywhere in the icons themselves.
+Style: polished friendly 3D clay-like mobile UI icons, clean readable silhouettes, consistent lighting, crisp edges, no cast shadows and no contact shadows.
+Palette for icons only: graphite #24342E, deep sage green #2F6F5E, muted amber #D9953D, tomato red accents only where useful, warm cream only inside the icon objects.
+Icon order, left to right, top to bottom: 1 rounded focus timer, 2 active focus hourglass, 3 focus complete check badge, 4 harmless toy defuse puzzle panel, 5 puzzle success shield with check, 6 rest mug with leaf, 7 rest complete flag, 8 start play triangle button, 9 stop square button, 10 test speed gauge, 11 toy toggle module, 12 toy plug connector module, 13 toy dial module, 14 today progress tokens, 15 next focus arrow, 16 calm app mark.
+Constraints: no text, no numbers, no labels, no app name, no logo wordmark, no watermark, no realistic explosive parts, no detonator, no fire, no smoke, no sparks, no weapon, no military cues. The toy defuse elements must look like harmless rounded puzzle UI modules, not a real device.
+```
+
+투명 배경 요청은 이미지 생성 단계에서 직접 alpha PNG가 보장되지 않을 수 있으므로, 단색 `#00ff00` chroma-key 원본을 만든 뒤 로컬 후처리로 배경을 alpha로 제거했다.
+
 ## 파일 매핑
 
 원본 시트:
 
 - `generated/in-app-icons/icon-sheet-source.png`
+- `generated/in-app-icons/icon-sheet-chroma-source.png`
+- `generated/in-app-icons/icon-sheet-transparent.png`
 
 앱 적용 파일:
 
@@ -77,4 +96,4 @@ Constraints: no text, no numbers, no labels, no app name, no logo wordmark, no w
 
 ## 자체 리뷰 결과
 
-필수 수정 없음. 남은 리스크는 4x4 시트에서 잘라낸 아이콘이라 개별 아이콘별 세부 보정 여지가 있다는 점이다. MVP 기준에서는 현재 화면에 쓰기 충분하다.
+필수 수정 없음. 남은 리스크는 4x4 시트에서 잘라낸 아이콘이라 확대 시 개별 아이콘별 가장자리 세부 보정 여지가 있다는 점이다. MVP 화면 크기 기준에서는 alpha와 투명 모서리 검증을 통과했다.
