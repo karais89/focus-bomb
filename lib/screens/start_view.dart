@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../focus_bomb_assets.dart';
 import '../focus_timer_model.dart';
 import 'focus_screen_layout.dart';
 
@@ -12,19 +13,20 @@ class StartView extends StatelessWidget {
     final timer = context.watch<FocusTimerModel>();
 
     return FocusScreenLayout(
-      icon: Icons.timer_outlined,
+      iconAsset: FocusBombIconAssets.focusTimer,
       title: 'Focus Bomb',
       subtitle: timer.todayDefuseCountLabel,
+      subtitleIconAsset: FocusBombIconAssets.todayProgress,
       children: [
         FilledButton.icon(
           onPressed: timer.startFocus,
-          icon: const Icon(Icons.play_arrow),
+          icon: const FocusBombIconImage(FocusBombIconAssets.startPlay),
           label: const Text('25분 집중 시작'),
         ),
         const SizedBox(height: 12),
         OutlinedButton.icon(
           onPressed: timer.startTest,
-          icon: const Icon(Icons.speed),
+          icon: const FocusBombIconImage(FocusBombIconAssets.testSpeed),
           label: const Text('1분 테스트 시작'),
         ),
       ],

@@ -278,11 +278,29 @@
 - `flutter analyze`: 성공
 - `flutter test`: 성공
 - `flutter build apk --debug`: 성공
-- 앱 내부 화면 이미지는 추가하지 않아 에뮬레이터 화면 확인은 생략
+- 보정: `assets/icons/*.png` 16개를 Flutter asset으로 등록하고 앱 화면 헤더/버튼/퍼즐 패널에 적용
+- 보정: `dart format lib test`: 성공
+- 보정: `flutter analyze`: 성공
+- 보정: `flutter test`: 성공
+- 보정: `flutter build apk --debug`: 성공
+- 보정: `flutter run -d emulator-5554 --no-resident`: 성공
+- 보정: `docs/screenshots/*.png` 7개 핵심 화면 캡처 갱신
 
 남은 문제:
 
 - Google Play Console 업로드 전 실제 마스크와 표시 결과를 최종 확인해야 한다.
+
+보정 기록:
+
+- 최초 완료 판단은 `앱 또는 제출 자료`를 런처/스토어 아이콘 중심으로 좁게 해석해 앱 내부 아이콘 적용을 빠뜨렸다.
+- `docs/art/slice-6-in-app-icon-prompts.md`에 16개 앱 내부 아이콘 생성 프롬프트와 파일 매핑을 추가했다.
+- `assets/icons`를 Flutter asset으로 등록하고 현재 화면에서 쓰던 Material icon 대부분을 이미지 asset으로 교체했다.
+
+재발 방지:
+
+- 이미지 관련 Slice에서는 `런처/스토어 아이콘`과 `앱 내부 아이콘`을 별도 완료 조건으로 둔다.
+- `앱 아이콘`이라는 표현만 있으면 home launcher icon인지, Flutter 화면 내부 이미지 icon인지 먼저 분리한다.
+- 완료 보고 전에 “생성했다”와 “실제 앱에서 렌더링된다”를 별도 증거로 확인한다.
 
 ## Slice 7: 내부 테스트 제출 준비
 

@@ -16,6 +16,9 @@
 - [아트] Slice 6로 토마토형 집중 타이머와 체크 모양 토이 퍼즐을 결합한 아이콘 후보를 생성했다.
 - [앱] 선택 이미지를 512px 제출용 후보와 Android 런처 아이콘 리소스에 최소 반영했다.
 - [검증] Slice 6 아이콘 크기/알파 확인, 정적 분석, 위젯 테스트, debug APK 빌드를 통과했다.
+- [아트] Slice 6 보정으로 앱 내부에서 실제 사용하는 16개 이미지 아이콘 세트를 생성했다.
+- [앱] 화면 헤더, 버튼, 퍼즐 패널, 오늘 완료 카운트에 `assets/icons` 이미지를 연결했다.
+- [문서] 런처/스토어 아이콘과 앱 내부 아이콘을 분리해 확인하는 재발 방지 기준을 기록했다.
 
 ### 결정
 
@@ -23,7 +26,8 @@
 - 기존 비주얼/문구 폴리시는 Slice 5로 미루고, 이미지 생성과 적용은 Slice 6으로 분리한다.
 - 화면 카운트 문구는 `오늘 해체 n개` 대신 `오늘 완료 n회`로 둔다.
 - 앱 내부 해체 미션 표현은 `퍼즐 해체`와 `토이 패널`을 사용한다.
-- Slice 6에서는 앱 내부 화면 이미지를 추가하지 않고, 런처/제출 아이콘 후보에만 이미지를 반영한다.
+- Slice 6 최초 완료 판단은 앱 내부 아이콘을 빠뜨렸으므로 보정 커밋으로 바로잡는다.
+- Slice 6 보정 이후 이미지 적용 판단은 `런처/스토어 아이콘`과 `앱 내부 아이콘`을 분리한다.
 
 ### 검증 결과
 
@@ -41,6 +45,13 @@
 - [앱] `flutter analyze`: 성공, `No issues found!`
 - [앱] `flutter test`: 성공, `All tests passed!`
 - [앱] `flutter build apk --debug`: 성공, `build/app/outputs/flutter-apk/app-debug.apk` 생성
+- [아트] `assets/icons/*.png` 16개 크기/알파 확인: 각 256 x 256 RGBA PNG
+- [앱] `dart format lib test`: 성공, `Formatted 15 files (0 changed)`
+- [앱] `flutter analyze`: 성공, `No issues found!`
+- [앱] `flutter test`: 성공, `All tests passed!`
+- [앱] `flutter build apk --debug`: 성공, `build/app/outputs/flutter-apk/app-debug.apk` 생성
+- [앱] `flutter run -d emulator-5554 --no-resident`: 성공, debug APK 설치 및 실행 확인
+- [검증] 앱 내부 이미지 아이콘이 반영된 7개 핵심 화면 캡처를 `docs/screenshots`에 갱신
 
 ### 할 일
 

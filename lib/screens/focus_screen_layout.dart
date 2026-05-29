@@ -5,15 +5,17 @@ import '../focus_bomb_style.dart';
 class FocusScreenLayout extends StatelessWidget {
   const FocusScreenLayout({
     super.key,
-    required this.icon,
+    required this.iconAsset,
     required this.title,
     this.subtitle,
+    this.subtitleIconAsset,
     required this.children,
   });
 
-  final IconData icon;
+  final String iconAsset;
   final String title;
   final String? subtitle;
+  final String? subtitleIconAsset;
   final List<Widget> children;
 
   @override
@@ -24,19 +26,7 @@ class FocusScreenLayout extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Center(
-          child: DecoratedBox(
-            decoration: BoxDecoration(
-              color: FocusBombPalette.surface,
-              border: Border.all(color: FocusBombPalette.outline),
-              borderRadius: BorderRadius.circular(8),
-            ),
-            child: Padding(
-              padding: const EdgeInsets.all(14),
-              child: Icon(icon, size: 40, color: FocusBombPalette.primary),
-            ),
-          ),
-        ),
+        Center(child: FocusBombIconImage(iconAsset, size: 88)),
         const SizedBox(height: 18),
         Text(
           title,
@@ -48,18 +38,55 @@ class FocusScreenLayout extends StatelessWidget {
         ),
         if (subtitle != null) ...[
           const SizedBox(height: 10),
-          Text(
-            subtitle!,
-            textAlign: TextAlign.center,
-            style: textTheme.titleMedium?.copyWith(
-              color: FocusBombPalette.mutedInk,
-              fontWeight: FontWeight.w700,
+          Center(
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                if (subtitleIconAsset != null) ...[
+                  FocusBombIconImage(subtitleIconAsset!, size: 28),
+                  const SizedBox(width: 6),
+                ],
+                Text(
+                  subtitle!,
+                  textAlign: TextAlign.center,
+                  style: textTheme.titleMedium?.copyWith(
+                    color: FocusBombPalette.mutedInk,
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
             ),
           ),
         ],
         const SizedBox(height: 30),
         ...children,
       ],
+    );
+  }
+}
+
+class FocusBombIconImage extends StatelessWidget {
+  const FocusBombIconImage(
+    this.asset, {
+    super.key,
+    this.size = 32,
+    this.semanticLabel,
+  });
+
+  final String asset;
+  final double size;
+  final String? semanticLabel;
+
+  @override
+  Widget build(BuildContext context) {
+    return Image.asset(
+      asset,
+      width: size,
+      height: size,
+      fit: BoxFit.contain,
+      filterQuality: FilterQuality.medium,
+      semanticLabel: semanticLabel,
+      excludeFromSemantics: semanticLabel == null,
     );
   }
 }

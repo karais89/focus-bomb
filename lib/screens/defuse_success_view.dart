@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../focus_bomb_assets.dart';
 import '../focus_timer_model.dart';
 import 'focus_screen_layout.dart';
 
@@ -12,19 +13,20 @@ class DefuseSuccessView extends StatelessWidget {
     final timer = context.watch<FocusTimerModel>();
 
     return FocusScreenLayout(
-      icon: Icons.verified_outlined,
+      iconAsset: FocusBombIconAssets.defuseSuccess,
       title: '퍼즐 완료',
       subtitle: timer.todayDefuseCountLabel,
+      subtitleIconAsset: FocusBombIconAssets.todayProgress,
       children: [
         FilledButton.icon(
           onPressed: timer.startRest,
-          icon: const Icon(Icons.coffee_outlined),
+          icon: const FocusBombIconImage(FocusBombIconAssets.restMug),
           label: const Text('휴식 시작'),
         ),
         const SizedBox(height: 12),
         OutlinedButton.icon(
           onPressed: timer.startTestRest,
-          icon: const Icon(Icons.speed),
+          icon: const FocusBombIconImage(FocusBombIconAssets.testSpeed),
           label: const Text('1분 휴식 테스트'),
         ),
       ],

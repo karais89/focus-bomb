@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
+import '../focus_bomb_assets.dart';
 import '../focus_timer_model.dart';
 import 'focus_screen_layout.dart';
 
@@ -12,7 +13,7 @@ class RestView extends StatelessWidget {
     final timer = context.watch<FocusTimerModel>();
 
     return FocusScreenLayout(
-      icon: Icons.self_improvement,
+      iconAsset: FocusBombIconAssets.calmMark,
       title: '휴식 중',
       children: [FocusTimeText(label: timer.remainingLabel)],
     );

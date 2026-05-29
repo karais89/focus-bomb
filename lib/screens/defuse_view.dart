@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
 import '../focus_bomb_style.dart';
+import '../focus_bomb_assets.dart';
 import '../focus_timer_model.dart';
 import 'focus_screen_layout.dart';
 
@@ -13,7 +14,7 @@ class DefuseView extends StatelessWidget {
     final timer = context.watch<FocusTimerModel>();
 
     return FocusScreenLayout(
-      icon: Icons.extension_outlined,
+      iconAsset: FocusBombIconAssets.defusePanel,
       title: '퍼즐 해체',
       subtitle: timer.defuseProgressLabel,
       children: [
@@ -31,6 +32,11 @@ class DefuseView extends StatelessWidget {
     int panelNumber,
   ) {
     final label = '토이 패널 $panelNumber';
+    final panelIcon = switch (panelNumber) {
+      1 => FocusBombIconAssets.panelToggle,
+      2 => FocusBombIconAssets.panelPlug,
+      _ => FocusBombIconAssets.panelDial,
+    };
 
     void onPressed() {
       timer.tapDefusePanel(panelNumber);
@@ -43,14 +49,14 @@ class DefuseView extends StatelessWidget {
           foregroundColor: FocusBombPalette.surface,
         ),
         onPressed: onPressed,
-        icon: const Icon(Icons.radio_button_checked),
+        icon: FocusBombIconImage(panelIcon),
         label: Text(label),
       );
     }
 
     return OutlinedButton.icon(
       onPressed: onPressed,
-      icon: const Icon(Icons.radio_button_unchecked),
+      icon: FocusBombIconImage(panelIcon),
       label: Text(label),
     );
   }
