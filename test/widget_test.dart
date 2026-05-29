@@ -2,7 +2,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'package:focusbomb/main.dart';
+import 'package:focusbomb/focus_bomb_app.dart';
 
 void main() {
   setUp(() {
@@ -95,6 +95,7 @@ void main() {
     expect(find.text('해체 성공'), findsOneWidget);
     expect(find.text('오늘 해체 1개'), findsOneWidget);
     expect(find.text('휴식 시작'), findsOneWidget);
+    expect(find.text('1분 휴식 테스트'), findsOneWidget);
     expect(find.text('해체 미션'), findsNothing);
 
     await tester.tap(find.text('휴식 시작'));
@@ -178,6 +179,39 @@ void main() {
 
     expect(find.text('집중 중'), findsOneWidget);
     expect(find.text('25:00'), findsOneWidget);
+  });
+
+  testWidgets('starts the internal one minute rest test flow', (
+    WidgetTester tester,
+  ) async {
+    var now = DateTime(2026, 5, 29, 9);
+
+    await tester.pumpWidget(
+      FocusBombApp(
+        testDuration: const Duration(seconds: 1),
+        testRestDuration: const Duration(seconds: 1),
+        now: () => now,
+      ),
+    );
+
+    await _completeTestFocusAndDefuse(
+      tester,
+      finishFocus: () {
+        now = now.add(const Duration(seconds: 2));
+      },
+    );
+
+    await tester.tap(find.text('1분 휴식 테스트'));
+    await tester.pump();
+
+    expect(find.text('휴식 중'), findsOneWidget);
+    expect(find.text('00:01'), findsOneWidget);
+
+    now = now.add(const Duration(seconds: 2));
+    await tester.pump(const Duration(milliseconds: 200));
+
+    expect(find.text('휴식 완료'), findsOneWidget);
+    expect(find.text('다음 집중 시작'), findsOneWidget);
   });
 
   testWidgets('loads today count and ignores counts from older dates', (
