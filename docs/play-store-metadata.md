@@ -25,6 +25,18 @@ Focus Bomb은 25분 집중 세션을 시작하고, 끝나면 짧은 토이 퍼�
 
 복잡한 계정, 통계, 광고, 결제 없이 바로 시작할 수 있는 작은 집중 루프를 목표로 합니다.
 
+## Release Notes
+
+```text
+<ko-KR>
+Focus Bomb 첫 내부 테스트 버전입니다.
+- 25분 집중 타이머
+- 3단계 토이 패널 퍼즐
+- 오늘 완료 횟수 저장
+- 5분 휴식 타이머
+</ko-KR>
+```
+
 ## Screenshots
 
 내부 테스트 제출용 핵심 화면 캡처는 `docs/screenshots`에 둔다.
@@ -55,12 +67,20 @@ Focus Bomb은 25분 집중 세션을 시작하고, 끝나면 짧은 토이 퍼�
 
 Play Console 입력 전 실제 Android permissions, SDK 목록, 데이터 보안 설문 항목과 대조한다.
 
+## Store Text Check
+
+- App name: 30자 제한 안에 들어간다.
+- Short description: 80자 제한 안에 들어간다.
+- Store text: 순위, 가격, 할인, 설치 유도, 과도한 키워드, 사용자 후기 문구를 넣지 않았다.
+- Release notes: 프로모션 목적이나 사용자의 특정 행동 유도 없이 이번 내부 테스트 버전의 기능만 적었다.
+- Release notes language tag: `<ko-KR>` 형식을 사용했다.
+
 ## Internal Test Notes
 
-- 실제 Play Console 업로드 자동화는 이 repo 범위에서 제외한다.
+- Play Console 내부 테스트 트랙 업로드는 완료했고 최신 출시 버전은 `1.0.0+1`이다.
 - release signing key, password, service account, Play Console 계정 정보는 repo에 저장하지 않는다.
 - `1분 테스트 시작`과 `1분 휴식 테스트`는 내부 테스트 제출용 UI에서 숨긴다.
 
 ## Self Review
 
-필수 수정 없음. 남은 리스크는 Play Console의 실제 입력 항목이 바뀔 수 있고, 최종 업로드 전 계정별 필수 정책 문항을 다시 확인해야 한다는 점이다.
+필수 수정 없음. 남은 리스크는 Play Console의 실제 입력 항목이 바뀔 수 있고, 최종 업로드 전 계정별 필수 정책 문항을 다시 확인해야 한다는 점이다. 개인정보 처리방침 URL, 타깃 연령, 연락처처럼 사용자가 확정해야 하는 항목은 이 문서에서 대신 확정하지 않았다.

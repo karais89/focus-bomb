@@ -31,6 +31,8 @@
 - [검증] 테스트 버튼 제거 후 정적 분석, 위젯 테스트, release AAB 생성, AAB 서명 검증을 통과했다.
 - [아트] Play Store feature graphic 후보를 생성하고 1024 x 500 JPG로 저장했다.
 - [출시] 실제 Android 에뮬레이터 화면에서 7개 핵심 화면을 다시 캡처하고 1080 x 1920 PNG로 정리했다.
+- [출시] Play Console 입력용 스토어 문구와 `<ko-KR>` 릴리스 노트를 최종 점검했다.
+- [출시] Play Console 내부 테스트 트랙에 AAB를 업로드하고 최신 출시 버전 `1.0.0+1` 활성 상태를 확인했다.
 
 ### 결정
 
@@ -85,11 +87,12 @@
 - [출시] 테스트 버튼 제거 후 `jarsigner -verify -certs build/app/outputs/bundle/release/app-release.aab`: 성공, `jar verified`
 - [아트] feature graphic 크기/alpha 확인: 1024 x 500 JPG, alpha 없음
 - [출시] `docs/screenshots/*.png` 7개 크기/alpha 확인: 각 1080 x 1920 PNG, alpha 없음
+- [출시] 앱 이름, 짧은 설명, 릴리스 노트 길이와 정책 위험 문구를 확인했다.
 
 ### 할 일
 
 - [출시] repo 밖 upload key와 비밀번호를 git 밖 백업에 보관한다.
-- [출시] Play Console 입력용 스토어 문구와 릴리스 노트를 최종 점검한다.
+- [출시] 프로덕션 검토 전 스토어 등록정보 이미지/설명과 앱 콘텐츠 정책 항목을 완료한다.
 
 ## 2026-05-29
 

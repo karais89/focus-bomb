@@ -355,7 +355,7 @@
 
 ## Slice 8: Play Console 내부 테스트 업로드
 
-상태: 진행 중
+상태: 완료
 
 목표: 최종 upload key로 빌드한 AAB와 Play Store 제출 자산을 준비하고, 사용자가 Play Console에서 필요한 계정/정책 결정을 한 뒤 내부 테스트 트랙 업로드 결과와 남은 차단점을 기록한다.
 
@@ -374,9 +374,9 @@
 - [x] repo 밖 signing properties로 release AAB 재생성 및 서명 검증
 - [x] 내부 테스트용 `1분 테스트 시작`과 `1분 휴식 테스트` 버튼 숨김 결정 및 반영
 - [x] Play Store 업로드용 이미지 준비: 512px 앱 아이콘, 휴대폰 스크린샷, 1024 x 500 feature graphic
-- [ ] Play Console 입력용 스토어 문구와 릴리스 노트 최종 점검
-- [ ] 사용자 Play Console 업로드 결과 또는 오류를 기록
-- [ ] 남은 차단점과 다음 제출 단계를 `docs/internal-test-readiness.md`에 갱신
+- [x] Play Console 입력용 스토어 문구와 릴리스 노트 최종 점검
+- [x] 사용자 Play Console 업로드 결과 또는 오류를 기록
+- [x] 남은 차단점과 다음 제출 단계를 `docs/internal-test-readiness.md`에 갱신
 
 제외:
 
@@ -405,14 +405,16 @@
 
 남은 문제:
 
-- 다음 질문 게이트부터 사용자 확인이 필요하다.
 - 최종 upload key 백업과 Play Console 계정/정책 항목은 repo 밖에서 관리해야 한다.
+- 프로덕션 검토 전 스토어 등록정보 이미지/설명과 앱 콘텐츠 정책 항목을 Play Console에서 완료해야 한다.
 
 완료 증거:
 
 - `docs/art/generated/focus-bomb-play-icon-512.png`: 512 x 512 앱 아이콘 후보
 - `docs/art/generated/focus-bomb-feature-graphic-1024x500.jpg`: 1024 x 500 feature graphic 후보, alpha 없음
 - `docs/screenshots/*.png`: 실제 Android 에뮬레이터 캡처 기반 7개 휴대폰 스크린샷, 각 1080 x 1920 PNG, alpha 없음
+- `docs/play-store-metadata.md`: Play Console 입력용 스토어 문구와 `<ko-KR>` 릴리스 노트 최종 점검 완료
+- Play Console internal test track: 활성, 최신 출시 버전 `1.0.0+1`
 
 완료 기준:
 
