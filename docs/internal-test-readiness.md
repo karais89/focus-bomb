@@ -4,8 +4,8 @@ Date: 2026-05-30
 
 ## Status
 
-Focus Bomb은 Google Play 내부 테스트 제출 전 로컬 준비 검증을 통과했다.
-실제 Play Console 클릭, 계정 인증, 정책 입력은 이 repo 범위에서 제외한다.
+Focus Bomb은 Google Play 내부 테스트 트랙에 업로드되어 활성 상태가 되었다.
+Play Console 계정 정보, 내부 테스트 링크, 계정 인증, 정책 입력 세부값은 repo에 기록하지 않는다.
 
 ## Build Target
 
@@ -18,10 +18,12 @@ Focus Bomb은 Google Play 내부 테스트 제출 전 로컬 준비 검증을 �
 
 - README current-state summary and release build command
 - Store metadata draft: `docs/play-store-metadata.md`
+- Release notes draft: `docs/play-store-metadata.md`
 - Core screenshots: `docs/screenshots/01-start.png` through `docs/screenshots/07-rest-complete.png` as 1080 x 1920 PNG files without alpha
 - 512px app icon candidate: `docs/art/generated/focus-bomb-play-icon-512.png`
 - 1024 x 500 feature graphic candidate: `docs/art/generated/focus-bomb-feature-graphic-1024x500.jpg`
 - Android launcher icons: `android/app/src/main/res/mipmap-*/ic_launcher.png`
+- Demo video: `docs/demo/focus-bomb-demo-20260530.mp4`
 
 ## Release Signing
 
@@ -51,6 +53,9 @@ The keystore and password properties remain outside the repo and must be backed 
 - `flutter run -d emulator-5554 --no-resident`: passed, debug APK installed and launched
 - Play Store screenshot files: verified as 1080 x 1920 PNG files without alpha
 - Feature graphic: verified as 1024 x 500 JPG without alpha
+- Store text and release notes: reviewed for internal test input
+- Play Console internal test track: active with latest release `1.0.0+1`
+- Demo video: recorded from Android emulator using a short demo build
 
 ## Known Warnings
 
@@ -59,8 +64,8 @@ The keystore and password properties remain outside the repo and must be backed 
 
 ## Remaining Work
 
-- `1분 테스트 시작` and `1분 휴식 테스트` are hidden from the internal test build UI.
 - Back up the repo-external upload keystore and passwords outside git.
+- Complete public store listing assets and app content policy forms before production review.
 - Track external Play Console account verification separately from repo docs.
 
 ## Self Review

@@ -71,5 +71,6 @@ keyPassword=<key-password>
 - 스토어 메타 초안: [docs/play-store-metadata.md](docs/play-store-metadata.md)
 - 제출 준비 상태: [docs/internal-test-readiness.md](docs/internal-test-readiness.md)
 - 핵심 화면 캡처: [docs/screenshots](docs/screenshots)
+- 짧은 시연 영상: [docs/demo/focus-bomb-demo-20260530.mp4](docs/demo/focus-bomb-demo-20260530.mp4)
 - 512px 아이콘 후보: [docs/art/generated/focus-bomb-play-icon-512.png](docs/art/generated/focus-bomb-play-icon-512.png)
 - Feature graphic 후보: [docs/art/generated/focus-bomb-feature-graphic-1024x500.jpg](docs/art/generated/focus-bomb-feature-graphic-1024x500.jpg)
