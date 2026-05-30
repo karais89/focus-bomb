@@ -24,6 +24,13 @@
 - [출시] Slice 7로 README, 기본 스토어 메타 초안, 내부 테스트 제출 준비 상태를 정리했다.
 - [출시] release signing이 repo 밖 properties 파일을 통해서만 동작하도록 설정했다.
 - [검증] repo 밖 임시 서명 키로 release AAB 생성, AAB 서명 검증, Android 에뮬레이터 실행을 통과했다.
+- [출시] Slice 8을 시작하고 Play Console 등록 유형을 앱으로 확정했다.
+- [출시] 실제 업로드용 upload key를 repo 밖에 새로 만들고 release AAB를 다시 생성했다.
+- [검증] 새 upload key로 생성한 AAB의 서명 검증과 upload certificate 지문 확인을 통과했다.
+- [앱] 내부 테스트용 `1분 테스트 시작`과 `1분 휴식 테스트` 버튼을 숨겼다.
+- [검증] 테스트 버튼 제거 후 정적 분석, 위젯 테스트, release AAB 생성, AAB 서명 검증을 통과했다.
+- [아트] Play Store feature graphic 후보를 생성하고 1024 x 500 JPG로 저장했다.
+- [출시] 실제 Android 에뮬레이터 화면에서 7개 핵심 화면을 다시 캡처하고 1080 x 1920 PNG로 정리했다.
 
 ### 결정
 
@@ -35,6 +42,8 @@
 - Slice 6 보정 이후 이미지 적용 판단은 `런처/스토어 아이콘`과 `앱 내부 아이콘`을 분리한다.
 - release signing은 `FOCUSBOMB_KEY_PROPERTIES`로 repo 밖 properties 파일을 지정하는 방식으로 둔다.
 - 현재 AAB 검증은 임시 키로 signing 경로를 확인한 것이며, 실제 Play 업로드 전에는 안정적으로 보관할 upload key를 사용한다.
+- 실제 upload key는 private repo 안이 아니라 git repo 밖 private signing directory에 둔다.
+- Play Console 내부 테스트 빌드도 실제 사용자 흐름만 보이도록 1분 테스트 버튼은 숨긴다.
 
 ### 검증 결과
 
@@ -66,11 +75,21 @@
 - [출시] `jarsigner -verify -certs build/app/outputs/bundle/release/app-release.aab`: 성공, `jar verified`
 - [앱] `flutter devices`: 성공, Android 에뮬레이터 `emulator-5554` 감지
 - [앱] `flutter run -d emulator-5554 --no-resident`: 성공, debug APK 설치 및 실행 확인
+- [출시] 최종 upload key용 `flutter build appbundle --release`: 성공, `build/app/outputs/bundle/release/app-release.aab` 생성
+- [출시] 최종 upload key용 `jarsigner -verify -certs build/app/outputs/bundle/release/app-release.aab`: 성공, `jar verified`
+- [출시] AAB signer SHA-256이 upload keystore certificate 지문과 일치함을 확인
+- [앱] `dart format lib test`: 성공, `Formatted 15 files (0 changed)`
+- [앱] `flutter analyze`: 성공, `No issues found!`
+- [앱] `flutter test`: 성공, `All tests passed!`
+- [출시] 테스트 버튼 제거 후 `flutter build appbundle --release`: 성공, `build/app/outputs/bundle/release/app-release.aab` 생성
+- [출시] 테스트 버튼 제거 후 `jarsigner -verify -certs build/app/outputs/bundle/release/app-release.aab`: 성공, `jar verified`
+- [아트] feature graphic 크기/alpha 확인: 1024 x 500 JPG, alpha 없음
+- [출시] `docs/screenshots/*.png` 7개 크기/alpha 확인: 각 1080 x 1920 PNG, alpha 없음
 
 ### 할 일
 
-- [출시] Play Console 실제 업로드 전 안정적으로 보관할 repo 밖 upload key를 사용한다.
-- [출시] 공개 제출 전 내부 테스트용 1분 버튼 노출 여부를 다시 판단한다.
+- [출시] repo 밖 upload key와 비밀번호를 git 밖 백업에 보관한다.
+- [출시] Play Console 입력용 스토어 문구와 릴리스 노트를 최종 점검한다.
 
 ## 2026-05-29
 

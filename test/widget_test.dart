@@ -15,7 +15,7 @@ void main() {
     expect(find.text('Focus Bomb'), findsOneWidget);
     expect(find.text('오늘 완료 0회'), findsOneWidget);
     expect(find.text('25분 집중 시작'), findsOneWidget);
-    expect(find.text('1분 테스트 시작'), findsOneWidget);
+    expect(find.text('1분 테스트 시작'), findsNothing);
   });
 
   testWidgets('starts and stops a 25 minute focus timer', (
@@ -33,19 +33,19 @@ void main() {
     await tester.pump();
 
     expect(find.text('25분 집중 시작'), findsOneWidget);
-    expect(find.text('1분 테스트 시작'), findsOneWidget);
+    expect(find.text('1분 테스트 시작'), findsNothing);
   });
 
-  testWidgets('completes the injected test timer quickly', (
+  testWidgets('completes the injected focus timer quickly', (
     WidgetTester tester,
   ) async {
     var now = DateTime(2026, 5, 29, 9);
 
     await tester.pumpWidget(
-      FocusBombApp(testDuration: const Duration(seconds: 1), now: () => now),
+      FocusBombApp(focusDuration: const Duration(seconds: 1), now: () => now),
     );
 
-    await tester.tap(find.text('1분 테스트 시작'));
+    await tester.tap(find.text('25분 집중 시작'));
     await tester.pump();
 
     expect(find.text('00:01'), findsOneWidget);
@@ -64,10 +64,10 @@ void main() {
     var now = DateTime(2026, 5, 29, 9);
 
     await tester.pumpWidget(
-      FocusBombApp(testDuration: const Duration(seconds: 1), now: () => now),
+      FocusBombApp(focusDuration: const Duration(seconds: 1), now: () => now),
     );
 
-    await tester.tap(find.text('1분 테스트 시작'));
+    await tester.tap(find.text('25분 집중 시작'));
     await tester.pump();
 
     now = now.add(const Duration(seconds: 2));
@@ -95,7 +95,7 @@ void main() {
     expect(find.text('퍼즐 완료'), findsOneWidget);
     expect(find.text('오늘 완료 1회'), findsOneWidget);
     expect(find.text('휴식 시작'), findsOneWidget);
-    expect(find.text('1분 휴식 테스트'), findsOneWidget);
+    expect(find.text('1분 휴식 테스트'), findsNothing);
     expect(find.text('퍼즐 해체'), findsNothing);
 
     await tester.tap(find.text('휴식 시작'));
@@ -113,10 +113,10 @@ void main() {
     var now = DateTime(2026, 5, 29, 9);
 
     await tester.pumpWidget(
-      FocusBombApp(testDuration: const Duration(seconds: 1), now: () => now),
+      FocusBombApp(focusDuration: const Duration(seconds: 1), now: () => now),
     );
 
-    await tester.tap(find.text('1분 테스트 시작'));
+    await tester.tap(find.text('25분 집중 시작'));
     await tester.pump();
 
     now = now.add(const Duration(seconds: 2));
@@ -144,7 +144,7 @@ void main() {
 
     await tester.pumpWidget(
       FocusBombApp(
-        testDuration: const Duration(seconds: 1),
+        focusDuration: const Duration(seconds: 1),
         restDuration: const Duration(seconds: 1),
         now: () => now,
       ),
@@ -178,40 +178,7 @@ void main() {
     await tester.pump();
 
     expect(find.text('집중 중'), findsOneWidget);
-    expect(find.text('25:00'), findsOneWidget);
-  });
-
-  testWidgets('starts the internal one minute rest test flow', (
-    WidgetTester tester,
-  ) async {
-    var now = DateTime(2026, 5, 29, 9);
-
-    await tester.pumpWidget(
-      FocusBombApp(
-        testDuration: const Duration(seconds: 1),
-        testRestDuration: const Duration(seconds: 1),
-        now: () => now,
-      ),
-    );
-
-    await _completeTestFocusAndDefuse(
-      tester,
-      finishFocus: () {
-        now = now.add(const Duration(seconds: 2));
-      },
-    );
-
-    await tester.tap(find.text('1분 휴식 테스트'));
-    await tester.pump();
-
-    expect(find.text('휴식 중'), findsOneWidget);
     expect(find.text('00:01'), findsOneWidget);
-
-    now = now.add(const Duration(seconds: 2));
-    await tester.pump(const Duration(milliseconds: 200));
-
-    expect(find.text('휴식 완료'), findsOneWidget);
-    expect(find.text('다음 집중 시작'), findsOneWidget);
   });
 
   testWidgets('loads today count and ignores counts from older dates', (
@@ -244,7 +211,7 @@ Future<void> _completeTestFocusAndDefuse(
   WidgetTester tester, {
   required void Function() finishFocus,
 }) async {
-  await tester.tap(find.text('1분 테스트 시작'));
+  await tester.tap(find.text('25분 집중 시작'));
   await tester.pump();
 
   finishFocus();

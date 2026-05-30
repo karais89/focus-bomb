@@ -17,6 +17,5 @@ class FocusBombIconAssets {
   static const restMug = '$root/rest_mug.png';
   static const startPlay = '$root/start_play.png';
   static const stopButton = '$root/stop_button.png';
-  static const testSpeed = '$root/test_speed.png';
   static const todayProgress = '$root/today_progress.png';
 }

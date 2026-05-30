@@ -16,18 +16,14 @@ enum FocusBombPhase {
 class FocusTimerModel extends ChangeNotifier {
   FocusTimerModel({
     this.focusDuration = const Duration(minutes: 25),
-    this.testDuration = const Duration(minutes: 1),
     this.restDuration = const Duration(minutes: 5),
-    this.testRestDuration = const Duration(minutes: 1),
     DateTime Function()? now,
   }) : _now = now ?? DateTime.now {
     unawaited(_loadTodayDefuseCount());
   }
 
   final Duration focusDuration;
-  final Duration testDuration;
   final Duration restDuration;
-  final Duration testRestDuration;
   final DateTime Function() _now;
   static const int _defusePanelCount = 3;
   static const String _storageDateKey = 'focus_bomb_today_date';
@@ -52,14 +48,6 @@ class FocusTimerModel extends ChangeNotifier {
   void startFocus() {
     _start(
       focusDuration,
-      activePhase: FocusBombPhase.focusing,
-      completePhase: FocusBombPhase.focusComplete,
-    );
-  }
-
-  void startTest() {
-    _start(
-      testDuration,
       activePhase: FocusBombPhase.focusing,
       completePhase: FocusBombPhase.focusComplete,
     );
@@ -109,10 +97,6 @@ class FocusTimerModel extends ChangeNotifier {
 
   void startRest() {
     _startRest(restDuration);
-  }
-
-  void startTestRest() {
-    _startRest(testRestDuration);
   }
 
   void _startRest(Duration duration) {

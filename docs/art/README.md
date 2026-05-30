@@ -43,6 +43,7 @@ Slice 6 실행 전 아이콘, 앱 내 이미지, Google Play 제출용 이미지
 | `generated/05-friendly-bomb-squad.png` | 캐릭터성은 좋지만 검은 구형 장치가 폭탄 이미지를 조금 더 떠올리게 한다. 보조 후보로 둔다. |
 | `generated/focus-bomb-icon-source.png` | Slice 6 선택 원본. 토마토형 집중 타이머와 체크 모양 토이 퍼즐 요소가 작게도 읽힌다. |
 | `generated/focus-bomb-play-icon-512.png` | Slice 6 제출용 512px 아이콘 후보. Android 런처 아이콘 리사이즈 원본으로도 사용했다. |
+| `generated/focus-bomb-feature-graphic-1024x500.jpg` | Slice 8 Play Store feature graphic 후보. 텍스트 없이 토마토형 집중 타이머와 토이 퍼즐 완료감을 보여준다. |
 | `generated/in-app-icons/icon-sheet-source.png` | Slice 6 보정 원본. 앱 내부에서 쓸 16개 아이콘을 4x4 시트로 생성했다. |
 | `generated/in-app-icons/icon-sheet-chroma-source.png` | 투명 배경 보정용 chroma-key 원본. |
 | `generated/in-app-icons/icon-sheet-transparent.png` | chroma-key 배경을 alpha로 제거한 16개 인앱 아이콘 시트. |
@@ -72,3 +73,9 @@ Slice 6 실행 전 아이콘, 앱 내 이미지, Google Play 제출용 이미지
 프롬프트와 파일 매핑은 `slice-6-in-app-icon-prompts.md`에 따로 기록한다.
 
 앞으로는 `앱 아이콘`과 `앱 내부 아이콘`을 분리해서 기록한다. 전자는 런처/스토어 자산이고, 후자는 Flutter 화면 안에서 실제 렌더링되는 이미지 asset이다.
+
+## Slice 8 Play Store 이미지
+
+- `generated/focus-bomb-play-icon-512.png`: 512 x 512 앱 아이콘 후보
+- `generated/focus-bomb-feature-graphic-1024x500.jpg`: 1024 x 500 feature graphic 후보, alpha 없음
+- `docs/screenshots/*.png`: 실제 Android 에뮬레이터에서 캡처한 7개 핵심 화면, 각 1080 x 1920 PNG, alpha 없음

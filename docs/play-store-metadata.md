@@ -28,6 +28,7 @@ Focus Bomb은 25분 집중 세션을 시작하고, 끝나면 짧은 토이 퍼�
 ## Screenshots
 
 내부 테스트 제출용 핵심 화면 캡처는 `docs/screenshots`에 둔다.
+각 파일은 1080 x 1920 PNG이며 alpha를 포함하지 않는다.
 
 - `docs/screenshots/01-start.png`: 시작 화면
 - `docs/screenshots/02-focus.png`: 집중 중
@@ -40,6 +41,7 @@ Focus Bomb은 25분 집중 세션을 시작하고, 끝나면 짧은 토이 퍼�
 ## Graphic Assets
 
 - App icon candidate: `docs/art/generated/focus-bomb-play-icon-512.png`
+- Feature graphic candidate: `docs/art/generated/focus-bomb-feature-graphic-1024x500.jpg`
 - Android launcher icons: `android/app/src/main/res/mipmap-*/ic_launcher.png`
 
 ## Data Safety Draft
@@ -57,7 +59,7 @@ Play Console 입력 전 실제 Android permissions, SDK 목록, 데이터 보안
 
 - 실제 Play Console 업로드 자동화는 이 repo 범위에서 제외한다.
 - release signing key, password, service account, Play Console 계정 정보는 repo에 저장하지 않는다.
-- 공개 제출 전 내부 테스트용 `1분 테스트 시작`과 `1분 휴식 테스트` 노출 여부를 다시 결정한다.
+- `1분 테스트 시작`과 `1분 휴식 테스트`는 내부 테스트 제출용 UI에서 숨긴다.
 
 ## Self Review
 

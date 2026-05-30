@@ -239,7 +239,7 @@
 - `flutter analyze`: 성공
 - `flutter test`: 성공
 - `flutter run -d emulator-5554 --no-resident`: 성공
-- `docs/screenshots/*.png`: 7개 핵심 화면 캡처 저장, 각 1080 x 2400 PNG
+- `docs/screenshots/*.png`: 7개 핵심 화면 캡처 저장, 각 1080 x 1920 PNG
 - 에뮬레이터 화면 확인: 시작, 집중 중, 집중 완료, 퍼즐 해체, 퍼즐 완료, 휴식 중, 휴식 완료 확인
 
 남은 문제:
@@ -339,7 +339,7 @@
 남은 문제:
 
 - 실제 Play Console 업로드 전에는 임시 검증 키가 아니라 안정적으로 보관할 repo 밖 upload key를 사용해야 한다.
-- 내부 테스트 빌드에서 `1분 테스트 시작`과 `1분 휴식 테스트` 버튼을 계속 노출할지 결정해야 한다.
+- 내부 테스트 빌드에서 `1분 테스트 시작`과 `1분 휴식 테스트` 버튼을 계속 노출할지 결정해야 한다. Slice 8에서 숨김으로 결정했다.
 
 완료 증거:
 
@@ -352,3 +352,71 @@
 - `flutter build appbundle --release`: 성공, `build/app/outputs/bundle/release/app-release.aab` 생성
 - `jarsigner -verify -certs build/app/outputs/bundle/release/app-release.aab`: 성공, `jar verified`
 - `flutter run -d emulator-5554 --no-resident`: 성공, debug APK 설치 및 실행 확인
+
+## Slice 8: Play Console 내부 테스트 업로드
+
+상태: 진행 중
+
+목표: 최종 upload key로 빌드한 AAB와 Play Store 제출 자산을 준비하고, 사용자가 Play Console에서 필요한 계정/정책 결정을 한 뒤 내부 테스트 트랙 업로드 결과와 남은 차단점을 기록한다.
+
+진행 방식:
+
+- 필요한 확인은 한 번에 묻지 않고 단계마다 하나씩 질문한다.
+- 사용자가 결정해야 하는 계정, 정책, 연락처, 비밀값, 최종 업로드 클릭은 Codex가 대신 확정하지 않는다.
+- Codex는 로컬 빌드, 자산 준비, 입력 문구 초안, 검증, 콘솔 경고 해석을 맡는다.
+- 각 단계는 사용자 확인, 실행, 검증, 체크 순서로 진행한다.
+
+범위:
+
+- [x] Play Console 등록 유형 확인: 앱
+- [x] 앱 이름, package name, version, targetSdk 확인: `Focus Bomb`, `io.github.karais89.focusbomb`, `1.0.0+1`, targetSdk `36`
+- [x] 최종 upload key 사용 방식 확인: 새 repo 밖 upload key
+- [x] repo 밖 signing properties로 release AAB 재생성 및 서명 검증
+- [x] 내부 테스트용 `1분 테스트 시작`과 `1분 휴식 테스트` 버튼 숨김 결정 및 반영
+- [x] Play Store 업로드용 이미지 준비: 512px 앱 아이콘, 휴대폰 스크린샷, 1024 x 500 feature graphic
+- [ ] Play Console 입력용 스토어 문구와 릴리스 노트 최종 점검
+- [ ] 사용자 Play Console 업로드 결과 또는 오류를 기록
+- [ ] 남은 차단점과 다음 제출 단계를 `docs/internal-test-readiness.md`에 갱신
+
+제외:
+
+- Play Console 계정 생성, 결제, 본인 인증 대행
+- keystore, 비밀번호, 계정 이메일, 개인 연락처를 repo에 저장하는 작업
+- 개인정보 처리방침, 데이터 안전성, 타깃 연령 답변을 사용자 확인 없이 확정하는 작업
+- 프로덕션 공개 제출
+- Play Console 업로드 자동화
+
+질문 게이트:
+
+1. 앱을 Play Console에서 `앱`으로 등록할지 `게임`으로 등록할지 확인한다.
+2. 최종 upload key를 새로 만들지 기존 키를 쓸지 확인한다.
+3. 내부 테스트용 1분 버튼을 유지할지 숨길지 확인한다.
+4. Play Store 이미지를 현재 후보 기반으로 보정할지 새로 만들지 확인한다.
+5. 피드백 채널, 타깃 연령, 개인정보 처리방침 URL처럼 공개/정책성 항목은 해당 단계에서 사용자에게 확인한다.
+
+검증:
+
+- `flutter analyze`
+- `flutter test`
+- 최종 signing properties를 지정한 `flutter build appbundle --release`
+- `jarsigner -verify -certs build/app/outputs/bundle/release/app-release.aab`
+- Play Store 이미지 크기와 alpha 조건 확인
+- 가능하면 에뮬레이터 `flutter run`
+
+남은 문제:
+
+- 다음 질문 게이트부터 사용자 확인이 필요하다.
+- 최종 upload key 백업과 Play Console 계정/정책 항목은 repo 밖에서 관리해야 한다.
+
+완료 증거:
+
+- `docs/art/generated/focus-bomb-play-icon-512.png`: 512 x 512 앱 아이콘 후보
+- `docs/art/generated/focus-bomb-feature-graphic-1024x500.jpg`: 1024 x 500 feature graphic 후보, alpha 없음
+- `docs/screenshots/*.png`: 실제 Android 에뮬레이터 캡처 기반 7개 휴대폰 스크린샷, 각 1080 x 1920 PNG, alpha 없음
+
+완료 기준:
+
+- 최종 upload key로 서명된 AAB가 준비된다.
+- Play Store 업로드용 필수 이미지가 준비된다.
+- 사용자가 Play Console 내부 테스트 트랙에 AAB를 업로드했거나, 업로드 차단 오류가 기록된다.
+- 콘솔 기준 남은 차단점과 다음 조치가 `docs/internal-test-readiness.md`에 기록된다.

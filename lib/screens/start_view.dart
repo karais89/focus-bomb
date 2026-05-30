@@ -23,12 +23,6 @@ class StartView extends StatelessWidget {
           icon: const FocusBombIconImage(FocusBombIconAssets.startPlay),
           label: const Text('25분 집중 시작'),
         ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: timer.startTest,
-          icon: const FocusBombIconImage(FocusBombIconAssets.testSpeed),
-          label: const Text('1분 테스트 시작'),
-        ),
       ],
     );
   }

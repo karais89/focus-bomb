@@ -23,12 +23,6 @@ class DefuseSuccessView extends StatelessWidget {
           icon: const FocusBombIconImage(FocusBombIconAssets.restMug),
           label: const Text('휴식 시작'),
         ),
-        const SizedBox(height: 12),
-        OutlinedButton.icon(
-          onPressed: timer.startTestRest,
-          icon: const FocusBombIconImage(FocusBombIconAssets.testSpeed),
-          label: const Text('1분 휴식 테스트'),
-        ),
       ],
     );
   }
