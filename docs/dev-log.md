@@ -21,6 +21,9 @@
 - [문서] 런처/스토어 아이콘과 앱 내부 아이콘을 분리해 확인하는 재발 방지 기준을 기록했다.
 - [아트] 앱 내부 아이콘 배경을 chroma-key 제거 방식으로 투명 PNG로 보정했다.
 - [검증] 16개 인앱 아이콘이 alpha를 포함하고 네 모서리가 투명한지 확인했다.
+- [출시] Slice 7로 README, 기본 스토어 메타 초안, 내부 테스트 제출 준비 상태를 정리했다.
+- [출시] release signing이 repo 밖 properties 파일을 통해서만 동작하도록 설정했다.
+- [검증] repo 밖 임시 서명 키로 release AAB 생성, AAB 서명 검증, Android 에뮬레이터 실행을 통과했다.
 
 ### 결정
 
@@ -30,6 +33,8 @@
 - 앱 내부 해체 미션 표현은 `퍼즐 해체`와 `토이 패널`을 사용한다.
 - Slice 6 최초 완료 판단은 앱 내부 아이콘을 빠뜨렸으므로 보정 커밋으로 바로잡는다.
 - Slice 6 보정 이후 이미지 적용 판단은 `런처/스토어 아이콘`과 `앱 내부 아이콘`을 분리한다.
+- release signing은 `FOCUSBOMB_KEY_PROPERTIES`로 repo 밖 properties 파일을 지정하는 방식으로 둔다.
+- 현재 AAB 검증은 임시 키로 signing 경로를 확인한 것이며, 실제 Play 업로드 전에는 안정적으로 보관할 upload key를 사용한다.
 
 ### 검증 결과
 
@@ -55,10 +60,16 @@
 - [앱] `flutter run -d emulator-5554 --no-resident`: 성공, debug APK 설치 및 실행 확인
 - [검증] 앱 내부 이미지 아이콘이 반영된 7개 핵심 화면 캡처를 `docs/screenshots`에 갱신
 - [아트] `assets/icons/*.png` 16개 투명 배경 확인: 각 256 x 256 PNG, alpha 포함, 네 모서리 alpha 0
+- [앱] `flutter analyze`: 성공, `No issues found!`
+- [앱] `flutter test`: 성공, `All tests passed!`
+- [출시] `flutter build appbundle --release`: 성공, repo 밖 signing properties 사용, `build/app/outputs/bundle/release/app-release.aab` 생성
+- [출시] `jarsigner -verify -certs build/app/outputs/bundle/release/app-release.aab`: 성공, `jar verified`
+- [앱] `flutter devices`: 성공, Android 에뮬레이터 `emulator-5554` 감지
+- [앱] `flutter run -d emulator-5554 --no-resident`: 성공, debug APK 설치 및 실행 확인
 
 ### 할 일
 
-- [출시] Slice 7에서 내부 테스트 제출 준비 상태를 정리한다.
+- [출시] Play Console 실제 업로드 전 안정적으로 보관할 repo 밖 upload key를 사용한다.
 - [출시] 공개 제출 전 내부 테스트용 1분 버튼 노출 여부를 다시 판단한다.
 
 ## 2026-05-29

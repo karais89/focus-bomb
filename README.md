@@ -4,7 +4,9 @@ Focus Bomb은 25분 집중 세션이 끝나면 짧은 토이/퍼즐 해체 미�
 
 ## 현재 상태
 
-집중 타이머, 3단계 퍼즐 해체 미션, 날짜 기준 오늘 완료 카운트, 5분 휴식, 휴식 완료 후 다음 집중 흐름을 구현한 상태입니다.
+집중 타이머, 3단계 퍼즐 해체 미션, 날짜 기준 오늘 완료 카운트, 5분 휴식, 휴식 완료 후 다음 집중 흐름을 구현했습니다.
+
+Google Play 내부 테스트 제출을 위한 기본 스토어 메타 초안, 핵심 화면 캡처, 앱 아이콘, 외부 파일 기반 release signing 설정을 준비한 상태입니다.
 
 ## 핵심 아이디어
 
@@ -47,3 +49,26 @@ flutter analyze
 flutter test
 flutter build apk
 ```
+
+내부 테스트 제출용 AAB는 repo 밖 signing properties 파일을 지정해 생성합니다.
+
+```bash
+export FOCUSBOMB_KEY_PROPERTIES=/path/outside/repo/focusbomb-key.properties
+flutter build appbundle --release
+```
+
+`FOCUSBOMB_KEY_PROPERTIES`가 가리키는 파일은 repo 밖에 두고 아래 값을 포함합니다.
+
+```properties
+storeFile=/path/outside/repo/upload-keystore.jks
+storePassword=<store-password>
+keyAlias=<key-alias>
+keyPassword=<key-password>
+```
+
+## 제출 준비 자료
+
+- 스토어 메타 초안: [docs/play-store-metadata.md](docs/play-store-metadata.md)
+- 제출 준비 상태: [docs/internal-test-readiness.md](docs/internal-test-readiness.md)
+- 핵심 화면 캡처: [docs/screenshots](docs/screenshots)
+- 512px 아이콘 후보: [docs/art/generated/focus-bomb-play-icon-512.png](docs/art/generated/focus-bomb-play-icon-512.png)

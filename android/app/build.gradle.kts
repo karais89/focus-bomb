@@ -1,7 +1,38 @@
+import java.io.File
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
+}
+
+val releaseSigningPropertiesPath = providers.environmentVariable("FOCUSBOMB_KEY_PROPERTIES").orNull
+val releaseSigningPropertiesFile = releaseSigningPropertiesPath?.let { file(it) }
+
+if (releaseSigningPropertiesPath != null && releaseSigningPropertiesFile?.isFile != true) {
+    error("FOCUSBOMB_KEY_PROPERTIES must point to a readable signing properties file.")
+}
+
+val releaseSigningProperties = Properties()
+val hasReleaseSigningProperties = releaseSigningPropertiesFile?.isFile == true
+
+if (hasReleaseSigningProperties) {
+    releaseSigningPropertiesFile!!.inputStream().use { releaseSigningProperties.load(it) }
+}
+
+fun releaseSigningProperty(name: String): String =
+    releaseSigningProperties.getProperty(name)
+        ?: error("Missing release signing property: $name")
+
+fun releaseSigningFile(name: String): File {
+    val path = releaseSigningProperty(name)
+    val signingFile = File(path)
+    return if (signingFile.isAbsolute) {
+        signingFile
+    } else {
+        releaseSigningPropertiesFile!!.parentFile.resolve(path)
+    }
 }
 
 android {
@@ -25,11 +56,22 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasReleaseSigningProperties) {
+            create("release") {
+                keyAlias = releaseSigningProperty("keyAlias")
+                keyPassword = releaseSigningProperty("keyPassword")
+                storeFile = releaseSigningFile("storeFile")
+                storePassword = releaseSigningProperty("storePassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            if (hasReleaseSigningProperties) {
+                signingConfig = signingConfigs.getByName("release")
+            }
         }
     }
 }

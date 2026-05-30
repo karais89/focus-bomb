@@ -307,19 +307,19 @@
 
 ## Slice 7: 내부 테스트 제출 준비
 
-상태: 대기
+상태: 완료
 
 목표: Google Play 내부 테스트 제출에 필요한 최소 준비 상태를 만든다.
 
 범위:
 
-- [ ] README 현재 상태 갱신
-- [ ] 기본 스토어 메타 초안 작성
-- [ ] 핵심 화면 캡처 정리
-- [ ] repo 밖 서명 키와 비밀번호로 release signing 설정 확인
-- [ ] `flutter build appbundle`로 서명된 AAB 생성 확인
-- [ ] 제출 준비 상태 기록
-- [ ] 검증 후 커밋
+- [x] README 현재 상태 갱신
+- [x] 기본 스토어 메타 초안 작성
+- [x] 핵심 화면 캡처 정리
+- [x] repo 밖 서명 키와 비밀번호로 release signing 설정 확인
+- [x] `flutter build appbundle`로 서명된 AAB 생성 확인
+- [x] 제출 준비 상태 기록
+- [x] 검증 후 커밋
 
 제외:
 
@@ -338,4 +338,17 @@
 
 남은 문제:
 
-- 대기
+- 실제 Play Console 업로드 전에는 임시 검증 키가 아니라 안정적으로 보관할 repo 밖 upload key를 사용해야 한다.
+- 내부 테스트 빌드에서 `1분 테스트 시작`과 `1분 휴식 테스트` 버튼을 계속 노출할지 결정해야 한다.
+
+완료 증거:
+
+- README에 현재 상태, release AAB 빌드 방법, 제출 준비 자료 링크를 추가했다.
+- `docs/play-store-metadata.md`에 기본 스토어 메타, 캡처 목록, 데이터 안전성 초안을 정리했다.
+- `docs/internal-test-readiness.md`에 AAB, signing, 검증 결과, 남은 결정을 기록했다.
+- release signing은 `FOCUSBOMB_KEY_PROPERTIES`가 가리키는 repo 밖 properties 파일을 사용하도록 설정했다.
+- `flutter analyze`: 성공, `No issues found!`
+- `flutter test`: 성공, `All tests passed!`
+- `flutter build appbundle --release`: 성공, `build/app/outputs/bundle/release/app-release.aab` 생성
+- `jarsigner -verify -certs build/app/outputs/bundle/release/app-release.aab`: 성공, `jar verified`
+- `flutter run -d emulator-5554 --no-resident`: 성공, debug APK 설치 및 실행 확인
